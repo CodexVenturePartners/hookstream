@@ -1,0 +1,1659 @@
+{
+ "_note": "Generated from Foundry artifacts by demo/curve-workbench/extract-abi.py; do not edit.",
+ "functions": {
+  "HookstreamCurveHook.getState": {
+   "selector": "0x09648a9d",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "s",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "key",
+       "type": "tuple",
+       "components": [
+        {
+         "name": "currency0",
+         "type": "address"
+        },
+        {
+         "name": "currency1",
+         "type": "address"
+        },
+        {
+         "name": "fee",
+         "type": "uint24"
+        },
+        {
+         "name": "tickSpacing",
+         "type": "int24"
+        },
+        {
+         "name": "hooks",
+         "type": "address"
+        }
+       ]
+      },
+      {
+       "name": "maker",
+       "type": "address"
+      },
+      {
+       "name": "keeper",
+       "type": "address"
+      },
+      {
+       "name": "guardian",
+       "type": "address"
+      },
+      {
+       "name": "baseIsCurrency0",
+       "type": "bool"
+      },
+      {
+       "name": "decimals0",
+       "type": "uint8"
+      },
+      {
+       "name": "decimals1",
+       "type": "uint8"
+      },
+      {
+       "name": "configured",
+       "type": "bool"
+      },
+      {
+       "name": "requiresFullPublication",
+       "type": "bool"
+      },
+      {
+       "name": "stock0",
+       "type": "uint128"
+      },
+      {
+       "name": "stock1",
+       "type": "uint128"
+      },
+      {
+       "name": "controls",
+       "type": "tuple",
+       "components": [
+        {
+         "name": "referenceX18",
+         "type": "uint128"
+        },
+        {
+         "name": "tiltPpm",
+         "type": "int24"
+        },
+        {
+         "name": "extraSpreadBid",
+         "type": "uint32"
+        },
+        {
+         "name": "extraSpreadAsk",
+         "type": "uint32"
+        },
+        {
+         "name": "recoveryRate",
+         "type": "uint64"
+        }
+       ]
+      },
+      {
+       "name": "anchor",
+       "type": "tuple",
+       "components": [
+        {
+         "name": "z",
+         "type": "int128"
+        },
+        {
+         "name": "lastTouched",
+         "type": "uint40"
+        },
+        {
+         "name": "validUntil",
+         "type": "uint40"
+        },
+        {
+         "name": "paused",
+         "type": "bool"
+        },
+        {
+         "name": "cancelled",
+         "type": "bool"
+        }
+       ]
+      },
+      {
+       "name": "effectiveZ",
+       "type": "int128"
+      },
+      {
+       "name": "nonce",
+       "type": "uint64"
+      },
+      {
+       "name": "modelVersion",
+       "type": "uint64"
+      },
+      {
+       "name": "controlEpoch",
+       "type": "uint64"
+      },
+      {
+       "name": "fillSequence",
+       "type": "uint64"
+      },
+      {
+       "name": "discountEpoch",
+       "type": "uint64"
+      },
+      {
+       "name": "baseVolumeUsed",
+       "type": "uint128"
+      },
+      {
+       "name": "quoteVolumeUsed",
+       "type": "uint128"
+      },
+      {
+       "name": "risk",
+       "type": "tuple",
+       "components": [
+        {
+         "name": "maxBaseTrade",
+         "type": "uint128"
+        },
+        {
+         "name": "maxQuoteTrade",
+         "type": "uint128"
+        },
+        {
+         "name": "maxBaseDepth",
+         "type": "uint128"
+        },
+        {
+         "name": "maxQuoteDepth",
+         "type": "uint128"
+        },
+        {
+         "name": "maxBaseVolume",
+         "type": "uint128"
+        },
+        {
+         "name": "maxQuoteVolume",
+         "type": "uint128"
+        },
+        {
+         "name": "volumeWindow",
+         "type": "uint32"
+        },
+        {
+         "name": "maxModelAge",
+         "type": "uint32"
+        },
+        {
+         "name": "minSpreadPpm",
+         "type": "uint32"
+        },
+        {
+         "name": "maxExtraSpreadBid",
+         "type": "uint32"
+        },
+        {
+         "name": "maxExtraSpreadAsk",
+         "type": "uint32"
+        },
+        {
+         "name": "maxRecoveryRate",
+         "type": "uint64"
+        },
+        {
+         "name": "maxAbsTiltPpm",
+         "type": "uint32"
+        },
+        {
+         "name": "minReferenceX18",
+         "type": "uint128"
+        },
+        {
+         "name": "maxReferenceX18",
+         "type": "uint128"
+        },
+        {
+         "name": "maxTargetBaseRaw",
+         "type": "uint128"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "HookstreamCurveHook.getModel": {
+   "selector": "0x21e7c498",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "bids",
+     "type": "tuple[]",
+     "components": [
+      {
+       "name": "leftRaw",
+       "type": "int128"
+      },
+      {
+       "name": "rightRaw",
+       "type": "int128"
+      },
+      {
+       "name": "leftFactorX18",
+       "type": "uint128"
+      },
+      {
+       "name": "rightFactorX18",
+       "type": "uint128"
+      }
+     ]
+    },
+    {
+     "name": "asks",
+     "type": "tuple[]",
+     "components": [
+      {
+       "name": "leftRaw",
+       "type": "int128"
+      },
+      {
+       "name": "rightRaw",
+       "type": "int128"
+      },
+      {
+       "name": "leftFactorX18",
+       "type": "uint128"
+      },
+      {
+       "name": "rightFactorX18",
+       "type": "uint128"
+      }
+     ]
+    }
+   ]
+  },
+  "HookstreamCurveHook.quote": {
+   "selector": "0x18ae9e9c",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    },
+    {
+     "name": "caller",
+     "type": "address"
+    },
+    {
+     "name": "zeroForOne",
+     "type": "bool"
+    },
+    {
+     "name": "exactInput",
+     "type": "bool"
+    },
+    {
+     "name": "specified",
+     "type": "uint256"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "q",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "makerIn",
+       "type": "uint256"
+      },
+      {
+       "name": "makerOut",
+       "type": "uint256"
+      },
+      {
+       "name": "takerIn",
+       "type": "uint256"
+      },
+      {
+       "name": "takerOut",
+       "type": "uint256"
+      },
+      {
+       "name": "baseAmount",
+       "type": "uint256"
+      },
+      {
+       "name": "quoteAmount",
+       "type": "uint256"
+      },
+      {
+       "name": "protocolFee",
+       "type": "uint256"
+      },
+      {
+       "name": "feePips",
+       "type": "uint24"
+      },
+      {
+       "name": "feeCurrency",
+       "type": "address"
+      },
+      {
+       "name": "collector",
+       "type": "address"
+      },
+      {
+       "name": "positionBefore",
+       "type": "int128"
+      },
+      {
+       "name": "positionAfter",
+       "type": "int128"
+      },
+      {
+       "name": "discountPpm",
+       "type": "uint32"
+      },
+      {
+       "name": "nonce",
+       "type": "uint64"
+      },
+      {
+       "name": "modelVersion",
+       "type": "uint64"
+      },
+      {
+       "name": "controlEpoch",
+       "type": "uint64"
+      }
+     ]
+    }
+   ]
+  },
+  "HookstreamCurveHook.publishModel": {
+   "selector": "0x9329f9aa",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    },
+    {
+     "name": "bids",
+     "type": "tuple[]",
+     "components": [
+      {
+       "name": "leftRaw",
+       "type": "int128"
+      },
+      {
+       "name": "rightRaw",
+       "type": "int128"
+      },
+      {
+       "name": "leftFactorX18",
+       "type": "uint128"
+      },
+      {
+       "name": "rightFactorX18",
+       "type": "uint128"
+      }
+     ]
+    },
+    {
+     "name": "asks",
+     "type": "tuple[]",
+     "components": [
+      {
+       "name": "leftRaw",
+       "type": "int128"
+      },
+      {
+       "name": "rightRaw",
+       "type": "int128"
+      },
+      {
+       "name": "leftFactorX18",
+       "type": "uint128"
+      },
+      {
+       "name": "rightFactorX18",
+       "type": "uint128"
+      }
+     ]
+    },
+    {
+     "name": "controls",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "referenceX18",
+       "type": "uint128"
+      },
+      {
+       "name": "tiltPpm",
+       "type": "int24"
+      },
+      {
+       "name": "extraSpreadBid",
+       "type": "uint32"
+      },
+      {
+       "name": "extraSpreadAsk",
+       "type": "uint32"
+      },
+      {
+       "name": "recoveryRate",
+       "type": "uint64"
+      }
+     ]
+    },
+    {
+     "name": "target",
+     "type": "uint128"
+    },
+    {
+     "name": "mode",
+     "type": "uint8"
+    },
+    {
+     "name": "envelope",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "poolId",
+       "type": "bytes32"
+      },
+      {
+       "name": "nonce",
+       "type": "uint64"
+      },
+      {
+       "name": "expectedModelVersion",
+       "type": "uint64"
+      },
+      {
+       "name": "controlEpoch",
+       "type": "uint64"
+      },
+      {
+       "name": "observedAt",
+       "type": "uint40"
+      },
+      {
+       "name": "validUntil",
+       "type": "uint40"
+      },
+      {
+       "name": "minBase",
+       "type": "uint128"
+      },
+      {
+       "name": "maxBase",
+       "type": "uint128"
+      },
+      {
+       "name": "minQuote",
+       "type": "uint128"
+      },
+      {
+       "name": "maxQuote",
+       "type": "uint128"
+      }
+     ]
+    }
+   ],
+   "outputs": []
+  },
+  "HookstreamCurveHook.updateReference": {
+   "selector": "0xc58896f7",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    },
+    {
+     "name": "controls",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "referenceX18",
+       "type": "uint128"
+      },
+      {
+       "name": "tiltPpm",
+       "type": "int24"
+      },
+      {
+       "name": "extraSpreadBid",
+       "type": "uint32"
+      },
+      {
+       "name": "extraSpreadAsk",
+       "type": "uint32"
+      },
+      {
+       "name": "recoveryRate",
+       "type": "uint64"
+      }
+     ]
+    },
+    {
+     "name": "target",
+     "type": "uint128"
+    },
+    {
+     "name": "mode",
+     "type": "uint8"
+    },
+    {
+     "name": "envelope",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "poolId",
+       "type": "bytes32"
+      },
+      {
+       "name": "nonce",
+       "type": "uint64"
+      },
+      {
+       "name": "expectedModelVersion",
+       "type": "uint64"
+      },
+      {
+       "name": "controlEpoch",
+       "type": "uint64"
+      },
+      {
+       "name": "observedAt",
+       "type": "uint40"
+      },
+      {
+       "name": "validUntil",
+       "type": "uint40"
+      },
+      {
+       "name": "minBase",
+       "type": "uint128"
+      },
+      {
+       "name": "maxBase",
+       "type": "uint128"
+      },
+      {
+       "name": "minQuote",
+       "type": "uint128"
+      },
+      {
+       "name": "maxQuote",
+       "type": "uint128"
+      }
+     ]
+    }
+   ],
+   "outputs": []
+  },
+  "HookstreamCurveHook.effectiveZ": {
+   "selector": "0x6d92dabc",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "int128"
+    }
+   ]
+  },
+  "HookstreamCurveHook.poolKey": {
+   "selector": "0xca266dfe",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "currency0",
+       "type": "address"
+      },
+      {
+       "name": "currency1",
+       "type": "address"
+      },
+      {
+       "name": "fee",
+       "type": "uint24"
+      },
+      {
+       "name": "tickSpacing",
+       "type": "int24"
+      },
+      {
+       "name": "hooks",
+       "type": "address"
+      }
+     ]
+    }
+   ]
+  },
+  "HookstreamCurveHook.createPool": {
+   "selector": "0xcd04c091",
+   "inputs": [
+    {
+     "name": "key",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "currency0",
+       "type": "address"
+      },
+      {
+       "name": "currency1",
+       "type": "address"
+      },
+      {
+       "name": "fee",
+       "type": "uint24"
+      },
+      {
+       "name": "tickSpacing",
+       "type": "int24"
+      },
+      {
+       "name": "hooks",
+       "type": "address"
+      }
+     ]
+    },
+    {
+     "name": "baseIsCurrency0",
+     "type": "bool"
+    },
+    {
+     "name": "sqrtPriceX96",
+     "type": "uint160"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    }
+   ]
+  },
+  "HookstreamCurveHook.configureRisk": {
+   "selector": "0xdcbac9e9",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    },
+    {
+     "name": "cfg",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "maxBaseTrade",
+       "type": "uint128"
+      },
+      {
+       "name": "maxQuoteTrade",
+       "type": "uint128"
+      },
+      {
+       "name": "maxBaseDepth",
+       "type": "uint128"
+      },
+      {
+       "name": "maxQuoteDepth",
+       "type": "uint128"
+      },
+      {
+       "name": "maxBaseVolume",
+       "type": "uint128"
+      },
+      {
+       "name": "maxQuoteVolume",
+       "type": "uint128"
+      },
+      {
+       "name": "volumeWindow",
+       "type": "uint32"
+      },
+      {
+       "name": "maxModelAge",
+       "type": "uint32"
+      },
+      {
+       "name": "minSpreadPpm",
+       "type": "uint32"
+      },
+      {
+       "name": "maxExtraSpreadBid",
+       "type": "uint32"
+      },
+      {
+       "name": "maxExtraSpreadAsk",
+       "type": "uint32"
+      },
+      {
+       "name": "maxRecoveryRate",
+       "type": "uint64"
+      },
+      {
+       "name": "maxAbsTiltPpm",
+       "type": "uint32"
+      },
+      {
+       "name": "minReferenceX18",
+       "type": "uint128"
+      },
+      {
+       "name": "maxReferenceX18",
+       "type": "uint128"
+      },
+      {
+       "name": "maxTargetBaseRaw",
+       "type": "uint128"
+      }
+     ]
+    }
+   ],
+   "outputs": []
+  },
+  "HookstreamCurveHook.fundPool": {
+   "selector": "0xbad16873",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    },
+    {
+     "name": "amount0",
+     "type": "uint128"
+    },
+    {
+     "name": "amount1",
+     "type": "uint128"
+    }
+   ],
+   "outputs": []
+  },
+  "HookstreamCurveHook.resumePool": {
+   "selector": "0x9a956782",
+   "inputs": [
+    {
+     "name": "id",
+     "type": "bytes32"
+    }
+   ],
+   "outputs": []
+  },
+  "HookstreamCurveLens.read": {
+   "selector": "0xc2ca0e42",
+   "inputs": [
+    {
+     "name": "hook",
+     "type": "address"
+    },
+    {
+     "name": "poolId",
+     "type": "bytes32"
+    },
+    {
+     "name": "caller",
+     "type": "address"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "s",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "chainId",
+       "type": "uint256"
+      },
+      {
+       "name": "blockNumber",
+       "type": "uint256"
+      },
+      {
+       "name": "timestamp",
+       "type": "uint256"
+      },
+      {
+       "name": "hook",
+       "type": "address"
+      },
+      {
+       "name": "poolId",
+       "type": "bytes32"
+      },
+      {
+       "name": "caller",
+       "type": "address"
+      },
+      {
+       "name": "state",
+       "type": "tuple",
+       "components": [
+        {
+         "name": "key",
+         "type": "tuple",
+         "components": [
+          {
+           "name": "currency0",
+           "type": "address"
+          },
+          {
+           "name": "currency1",
+           "type": "address"
+          },
+          {
+           "name": "fee",
+           "type": "uint24"
+          },
+          {
+           "name": "tickSpacing",
+           "type": "int24"
+          },
+          {
+           "name": "hooks",
+           "type": "address"
+          }
+         ]
+        },
+        {
+         "name": "maker",
+         "type": "address"
+        },
+        {
+         "name": "keeper",
+         "type": "address"
+        },
+        {
+         "name": "guardian",
+         "type": "address"
+        },
+        {
+         "name": "baseIsCurrency0",
+         "type": "bool"
+        },
+        {
+         "name": "decimals0",
+         "type": "uint8"
+        },
+        {
+         "name": "decimals1",
+         "type": "uint8"
+        },
+        {
+         "name": "configured",
+         "type": "bool"
+        },
+        {
+         "name": "requiresFullPublication",
+         "type": "bool"
+        },
+        {
+         "name": "stock0",
+         "type": "uint128"
+        },
+        {
+         "name": "stock1",
+         "type": "uint128"
+        },
+        {
+         "name": "controls",
+         "type": "tuple",
+         "components": [
+          {
+           "name": "referenceX18",
+           "type": "uint128"
+          },
+          {
+           "name": "tiltPpm",
+           "type": "int24"
+          },
+          {
+           "name": "extraSpreadBid",
+           "type": "uint32"
+          },
+          {
+           "name": "extraSpreadAsk",
+           "type": "uint32"
+          },
+          {
+           "name": "recoveryRate",
+           "type": "uint64"
+          }
+         ]
+        },
+        {
+         "name": "anchor",
+         "type": "tuple",
+         "components": [
+          {
+           "name": "z",
+           "type": "int128"
+          },
+          {
+           "name": "lastTouched",
+           "type": "uint40"
+          },
+          {
+           "name": "validUntil",
+           "type": "uint40"
+          },
+          {
+           "name": "paused",
+           "type": "bool"
+          },
+          {
+           "name": "cancelled",
+           "type": "bool"
+          }
+         ]
+        },
+        {
+         "name": "effectiveZ",
+         "type": "int128"
+        },
+        {
+         "name": "nonce",
+         "type": "uint64"
+        },
+        {
+         "name": "modelVersion",
+         "type": "uint64"
+        },
+        {
+         "name": "controlEpoch",
+         "type": "uint64"
+        },
+        {
+         "name": "fillSequence",
+         "type": "uint64"
+        },
+        {
+         "name": "discountEpoch",
+         "type": "uint64"
+        },
+        {
+         "name": "baseVolumeUsed",
+         "type": "uint128"
+        },
+        {
+         "name": "quoteVolumeUsed",
+         "type": "uint128"
+        },
+        {
+         "name": "risk",
+         "type": "tuple",
+         "components": [
+          {
+           "name": "maxBaseTrade",
+           "type": "uint128"
+          },
+          {
+           "name": "maxQuoteTrade",
+           "type": "uint128"
+          },
+          {
+           "name": "maxBaseDepth",
+           "type": "uint128"
+          },
+          {
+           "name": "maxQuoteDepth",
+           "type": "uint128"
+          },
+          {
+           "name": "maxBaseVolume",
+           "type": "uint128"
+          },
+          {
+           "name": "maxQuoteVolume",
+           "type": "uint128"
+          },
+          {
+           "name": "volumeWindow",
+           "type": "uint32"
+          },
+          {
+           "name": "maxModelAge",
+           "type": "uint32"
+          },
+          {
+           "name": "minSpreadPpm",
+           "type": "uint32"
+          },
+          {
+           "name": "maxExtraSpreadBid",
+           "type": "uint32"
+          },
+          {
+           "name": "maxExtraSpreadAsk",
+           "type": "uint32"
+          },
+          {
+           "name": "maxRecoveryRate",
+           "type": "uint64"
+          },
+          {
+           "name": "maxAbsTiltPpm",
+           "type": "uint32"
+          },
+          {
+           "name": "minReferenceX18",
+           "type": "uint128"
+          },
+          {
+           "name": "maxReferenceX18",
+           "type": "uint128"
+          },
+          {
+           "name": "maxTargetBaseRaw",
+           "type": "uint128"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "bids",
+       "type": "tuple[]",
+       "components": [
+        {
+         "name": "leftRaw",
+         "type": "int128"
+        },
+        {
+         "name": "rightRaw",
+         "type": "int128"
+        },
+        {
+         "name": "leftFactorX18",
+         "type": "uint128"
+        },
+        {
+         "name": "rightFactorX18",
+         "type": "uint128"
+        }
+       ]
+      },
+      {
+       "name": "asks",
+       "type": "tuple[]",
+       "components": [
+        {
+         "name": "leftRaw",
+         "type": "int128"
+        },
+        {
+         "name": "rightRaw",
+         "type": "int128"
+        },
+        {
+         "name": "leftFactorX18",
+         "type": "uint128"
+        },
+        {
+         "name": "rightFactorX18",
+         "type": "uint128"
+        }
+       ]
+      },
+      {
+       "name": "callerDiscountPpm",
+       "type": "uint32"
+      },
+      {
+       "name": "actualHookClaims0",
+       "type": "uint256"
+      },
+      {
+       "name": "actualHookClaims1",
+       "type": "uint256"
+      },
+      {
+       "name": "aggregateLiability0",
+       "type": "uint256"
+      },
+      {
+       "name": "aggregateLiability1",
+       "type": "uint256"
+      },
+      {
+       "name": "feeContextValid",
+       "type": "bool"
+      },
+      {
+       "name": "feePipsZeroForOne",
+       "type": "uint24"
+      },
+      {
+       "name": "feePipsOneForZero",
+       "type": "uint24"
+      },
+      {
+       "name": "feeCollector",
+       "type": "address"
+      }
+     ]
+    }
+   ]
+  },
+  "HookstreamCurveLens.quote": {
+   "selector": "0x1bf23cbc",
+   "inputs": [
+    {
+     "name": "hook",
+     "type": "address"
+    },
+    {
+     "name": "poolId",
+     "type": "bytes32"
+    },
+    {
+     "name": "caller",
+     "type": "address"
+    },
+    {
+     "name": "zeroForOne",
+     "type": "bool"
+    },
+    {
+     "name": "exactInput",
+     "type": "bool"
+    },
+    {
+     "name": "specified",
+     "type": "uint256"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "tuple",
+     "components": [
+      {
+       "name": "makerIn",
+       "type": "uint256"
+      },
+      {
+       "name": "makerOut",
+       "type": "uint256"
+      },
+      {
+       "name": "takerIn",
+       "type": "uint256"
+      },
+      {
+       "name": "takerOut",
+       "type": "uint256"
+      },
+      {
+       "name": "baseAmount",
+       "type": "uint256"
+      },
+      {
+       "name": "quoteAmount",
+       "type": "uint256"
+      },
+      {
+       "name": "protocolFee",
+       "type": "uint256"
+      },
+      {
+       "name": "feePips",
+       "type": "uint24"
+      },
+      {
+       "name": "feeCurrency",
+       "type": "address"
+      },
+      {
+       "name": "collector",
+       "type": "address"
+      },
+      {
+       "name": "positionBefore",
+       "type": "int128"
+      },
+      {
+       "name": "positionAfter",
+       "type": "int128"
+      },
+      {
+       "name": "discountPpm",
+       "type": "uint32"
+      },
+      {
+       "name": "nonce",
+       "type": "uint64"
+      },
+      {
+       "name": "modelVersion",
+       "type": "uint64"
+      },
+      {
+       "name": "controlEpoch",
+       "type": "uint64"
+      }
+     ]
+    }
+   ]
+  },
+  "DemoSplitRouter.swapSplit": {
+   "selector": "0x4ff57606",
+   "inputs": [
+    {
+     "name": "parts",
+     "type": "tuple[]",
+     "components": [
+      {
+       "name": "key",
+       "type": "tuple",
+       "components": [
+        {
+         "name": "currency0",
+         "type": "address"
+        },
+        {
+         "name": "currency1",
+         "type": "address"
+        },
+        {
+         "name": "fee",
+         "type": "uint24"
+        },
+        {
+         "name": "tickSpacing",
+         "type": "int24"
+        },
+        {
+         "name": "hooks",
+         "type": "address"
+        }
+       ]
+      },
+      {
+       "name": "amount",
+       "type": "uint128"
+      },
+      {
+       "name": "limit",
+       "type": "uint128"
+      }
+     ]
+    },
+    {
+     "name": "zeroForOne",
+     "type": "bool"
+    },
+    {
+     "name": "exactInput",
+     "type": "bool"
+    }
+   ],
+   "outputs": []
+  },
+  "DemoTryItRouter.tryIt": {
+   "selector": "0x1c63681e",
+   "inputs": [
+    {
+     "name": "parts",
+     "type": "tuple[]",
+     "components": [
+      {
+       "name": "key",
+       "type": "tuple",
+       "components": [
+        {
+         "name": "currency0",
+         "type": "address"
+        },
+        {
+         "name": "currency1",
+         "type": "address"
+        },
+        {
+         "name": "fee",
+         "type": "uint24"
+        },
+        {
+         "name": "tickSpacing",
+         "type": "int24"
+        },
+        {
+         "name": "hooks",
+         "type": "address"
+        }
+       ]
+      },
+      {
+       "name": "amount",
+       "type": "uint128"
+      },
+      {
+       "name": "limit",
+       "type": "uint128"
+      }
+     ]
+    },
+    {
+     "name": "zeroForOne",
+     "type": "bool"
+    },
+    {
+     "name": "exactInput",
+     "type": "bool"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "paid",
+     "type": "uint256"
+    },
+    {
+     "name": "received",
+     "type": "uint256"
+    }
+   ]
+  },
+  "DemoTryItRouter.preview": {
+   "selector": "0xe692fbbb",
+   "inputs": [
+    {
+     "name": "parts",
+     "type": "tuple[]",
+     "components": [
+      {
+       "name": "key",
+       "type": "tuple",
+       "components": [
+        {
+         "name": "currency0",
+         "type": "address"
+        },
+        {
+         "name": "currency1",
+         "type": "address"
+        },
+        {
+         "name": "fee",
+         "type": "uint24"
+        },
+        {
+         "name": "tickSpacing",
+         "type": "int24"
+        },
+        {
+         "name": "hooks",
+         "type": "address"
+        }
+       ]
+      },
+      {
+       "name": "amount",
+       "type": "uint128"
+      },
+      {
+       "name": "limit",
+       "type": "uint128"
+      }
+     ]
+    },
+    {
+     "name": "zeroForOne",
+     "type": "bool"
+    },
+    {
+     "name": "exactInput",
+     "type": "bool"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "quoted",
+     "type": "uint256[]"
+    }
+   ]
+  },
+  "MockERC20Decimals.balanceOf": {
+   "selector": "0x70a08231",
+   "inputs": [
+    {
+     "name": "account",
+     "type": "address"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256"
+    }
+   ]
+  },
+  "MockERC20Decimals.decimals": {
+   "selector": "0x313ce567",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint8"
+    }
+   ]
+  },
+  "MockERC20Decimals.symbol": {
+   "selector": "0x95d89b41",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "",
+     "type": "string"
+    }
+   ]
+  },
+  "MockERC20Decimals.mint": {
+   "selector": "0x40c10f19",
+   "inputs": [
+    {
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "outputs": []
+  },
+  "MockERC20Decimals.approve": {
+   "selector": "0x095ea7b3",
+   "inputs": [
+    {
+     "name": "spender",
+     "type": "address"
+    },
+    {
+     "name": "value",
+     "type": "uint256"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "bool"
+    }
+   ]
+  },
+  "MockERC20Decimals.allowance": {
+   "selector": "0xdd62ed3e",
+   "inputs": [
+    {
+     "name": "owner",
+     "type": "address"
+    },
+    {
+     "name": "spender",
+     "type": "address"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "",
+     "type": "uint256"
+    }
+   ]
+  }
+ },
+ "events": {
+  "PoolCreated": {
+   "topic": "0x864593033c51a24956154c8c549476f04be46ad37f760c4445973f6955038fa0",
+   "inputs": [
+    {
+     "name": "poolId",
+     "type": "bytes32",
+     "indexed": true
+    },
+    {
+     "name": "maker",
+     "type": "address",
+     "indexed": true
+    },
+    {
+     "name": "currency0",
+     "type": "address",
+     "indexed": false
+    },
+    {
+     "name": "currency1",
+     "type": "address",
+     "indexed": false
+    },
+    {
+     "name": "keyFee",
+     "type": "uint24",
+     "indexed": false
+    },
+    {
+     "name": "tickSpacing",
+     "type": "int24",
+     "indexed": false
+    },
+    {
+     "name": "baseIsCurrency0",
+     "type": "bool",
+     "indexed": false
+    }
+   ]
+  },
+  "HookSwap": {
+   "topic": "0x6150bb53cd76c5702d6074239fc7b6c2a5495d339eb122fdc06252f3efdbbc1b",
+   "inputs": [
+    {
+     "name": "poolId",
+     "type": "bytes32",
+     "indexed": true
+    },
+    {
+     "name": "sender",
+     "type": "address",
+     "indexed": true
+    },
+    {
+     "name": "amount0",
+     "type": "int256",
+     "indexed": false
+    },
+    {
+     "name": "amount1",
+     "type": "int256",
+     "indexed": false
+    },
+    {
+     "name": "fee",
+     "type": "uint24",
+     "indexed": false
+    }
+   ]
+  },
+  "CurveFill": {
+   "topic": "0x55100efdc5503dcf8e125b4cf782c0864d69cf8ae1285a6147d245464f2e2007",
+   "inputs": [
+    {
+     "name": "poolId",
+     "type": "bytes32",
+     "indexed": true
+    },
+    {
+     "name": "nonce",
+     "type": "uint64",
+     "indexed": false
+    },
+    {
+     "name": "fillSequence",
+     "type": "uint64",
+     "indexed": false
+    },
+    {
+     "name": "baseAmount",
+     "type": "uint256",
+     "indexed": false
+    },
+    {
+     "name": "positionAfter",
+     "type": "int128",
+     "indexed": false
+    },
+    {
+     "name": "feeCurrency",
+     "type": "address",
+     "indexed": false
+    },
+    {
+     "name": "protocolFee",
+     "type": "uint256",
+     "indexed": false
+    },
+    {
+     "name": "collector",
+     "type": "address",
+     "indexed": false
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,425 @@
+Compiling 143 files with Solc 0.8.26
+Solc 0.8.26 finished in 414.80s
+Compiler run successful!
+
+Ran 3 tests for test/curve/CurveDiscountPrecision.t.sol:CurveDiscountPrecisionTest
+[PASS] testDiscountedBaseSpecifiedAskExactGoldenBeyondCombinedDenominator() (gas: 12719)
+[PASS] testDiscountedBaseSpecifiedBidExactGoldenBeyondCombinedDenominator() (gas: 6288)
+[PASS] testDiscountedQuoteSpecifiedModesUseExactBoundedInverse() (gas: 342307)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.34ms (789.17µs CPU time)
+
+Ran 5 tests for test/curve/CurvePoolDiscount.t.sol:CurvePoolDiscountTest
+[PASS] testCallerDiscountIsPoolLocalAndPublicPriceRemainsDefault() (gas: 567460)
+[PASS] testDifferentCallerRowsCannotExtractFixedTimestampRoundtrip() (gas: 1332827)
+[PASS] testOnlyMakerCanWriteItsDiscountRowsAndGlobalCapBinds() (gas: 159431)
+[PASS] testRiskFloorChangeInvalidatesOnlyThatPoolsOldDiscountRows() (gas: 420199)
+[PASS] testRoleAndDiscountInvalidationMaterializeRecoveryBeforeExpiryReset() (gas: 450832)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 5.73ms (3.32ms CPU time)
+
+Ran 11 tests for test/curve/CurveGas.t.sol:CurveGas8Test
+[PASS] testGasBuyExactBase() (gas: 127263)
+Logs:
+  clean.8.swap_buy_exact_base: 113788
+
+[PASS] testGasBuyExactQuote() (gas: 233549)
+Logs:
+  clean.8.swap_buy_exact_quote: 145172
+
+[PASS] testGasBuyExactQuoteFallback() (gas: 375446)
+Logs:
+  clean.8.swap_buy_exact_quote_fallback: 287070
+
+[PASS] testGasFastUpdate() (gas: 54008)
+Logs:
+  clean.8.fast_update: 39782
+
+[PASS] testGasFastUpdateKeep() (gas: 52141)
+Logs:
+  clean.8.fast_update_keep: 37769
+
+[PASS] testGasFullUpdateFresh() (gas: 1032365)
+Logs:
+  clean.8.full_update_fresh: 1006334
+
+[PASS] testGasFullUpdateKeep() (gas: 322195)
+Logs:
+  clean.8.full_update_keep: 378010
+
+[PASS] testGasFullUpdateReplace() (gas: 321012)
+Logs:
+  clean.8.full_update_replace: 380062
+
+[PASS] testGasSellExactBase() (gas: 127207)
+Logs:
+  clean.8.swap_sell_exact_base: 113867
+
+[PASS] testGasSellExactQuote() (gas: 234273)
+Logs:
+  clean.8.swap_sell_exact_quote: 145841
+
+[PASS] testGasSellExactQuoteFallback() (gas: 376527)
+Logs:
+  clean.8.swap_sell_exact_quote_fallback: 287946
+
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 6.05ms (4.37ms CPU time)
+
+Ran 8 tests for test/curve/CurvePoolTurnover.t.sol:CurvePoolTurnoverTest
+[PASS] testCapacityIsBurstPlusRefillNotCalendarWindow() (gas: 601014)
+[PASS] testChangedRiskFloorRequiresIntrinsicFullModelValidation() (gas: 301025)
+[PASS] testFundingAndWithdrawalNeverRefundGrossRiskDebt() (gas: 456810)
+[PASS] testIndependentRawBaseBudgetBindsWhileOtherPoolRemainsAvailable() (gas: 709962)
+[PASS] testIndependentRawQuoteBudgetBindsEvenWithLargeBaseBudget() (gas: 382771)
+[PASS] testPublishingCancellingResumingAndConfiguringDoNotResetRiskDebt() (gas: 563955)
+[PASS] testReverseFillsConsumeGrossDebtRatherThanRefundingIt() (gas: 478649)
+[PASS] testShrinkingRiskCapacityKeepsOutstandingDebt() (gas: 514409)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 9.01ms (6.20ms CPU time)
+
+Ran 11 tests for test/curve/CurvePoolIsolation.t.sol:CurvePoolIsolationTest
+[PASS] testAuthenticatedTokenMakerCannotReenterAnotherPoolManagementDuringFunding() (gas: 2122267)
+[PASS] testDirectClaimSurplusCannotBeAdoptedOrWithdrawnByMaker() (gas: 628882)
+[PASS] testEmptyBasePoolCannotSpendOtherMakersBase() (gas: 571022)
+[PASS] testEmptyQuotePoolCannotSpendOtherMakersQuote() (gas: 584796)
+[PASS] testFullMakerWithdrawalLeavesOtherPoolExactlyUnchanged() (gas: 383051)
+[PASS] testMakerKeeperAndGuardianOfACannotFundOrWithdrawB() (gas: 353752)
+[PASS] testManagerCallbackWithoutAuthenticatedPendingActionRejects() (gas: 217846)
+[PASS] testNativeLiquidityDepositsRejectForBothPoolsWithoutMovingFunds() (gas: 541733)
+[PASS] testNoGlobalClaimsOperatorOrAllowanceEscapeHatch() (gas: 160615)
+[PASS] testSharedTokenAsBaseInOnePoolAndQuoteInOtherHasOneCurrencyLedger() (gas: 860741)
+[PASS] testSwapChangesOnlyItsPoolAndAggregateMakerLegs() (gas: 418848)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 9.87ms (5.42ms CPU time)
+
+Ran 12 tests for test/curve/CurvePoolRC3.t.sol:CurvePoolRC3Test
+[PASS] testBeforeSwapInputGuards() (gas: 935671)
+[PASS] testCallbacksRejectOutsideCallers() (gas: 32560)
+[PASS] testCancelRequiresFullPublicationForEveryCancellingRole() (gas: 850694)
+[PASS] testClaimsDeficitStopsQuoteSwapAndCustody() (gas: 313490)
+[PASS] testDisclosedExactOutFeeNeedsManagerFloatOfInputToken() (gas: 2404700)
+[PASS] testDisclosedQuoterDiscountOverstatesUndiscountedRouter() (gas: 1395406)
+[PASS] testDisclosedSyncFirstRouterFailsOnlyWhenFeeIsCharged() (gas: 898241)
+[PASS] testDiscountRowsInflateBidDepthCheck() (gas: 486710)
+[PASS] testFundingAndWithdrawalMoveZAndKeepPreservesIt() (gas: 555572)
+[PASS] testLensReadMatchesHookAndReportsFeeContext() (gas: 2732381)
+[PASS] testPauseThenResumeKeepsShapeForFastUpdate() (gas: 234606)
+[PASS] testValidateRiskRejectsEveryOutOfRangeField() (gas: 906295)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 11.51ms (8.72ms CPU time)
+
+Ran 5 tests for test/curve/CurvePoolNumeric.t.sol:CurvePoolNumericTest
+[PASS] testCheapEighteenDecimalPieceBeyondStatedWidthRejectsAtomically() (gas: 276705)
+[PASS] testFundingCannotCrossSignedSettlementStockCeiling() (gas: 277235)
+[PASS] testGenericDecimalMatrixSettlesAllFourModes() (gas: 12754903)
+[PASS] testNinthPieceRejectsWithoutReplacingLiveModel() (gas: 203176)
+[PASS] testOneSidedReplacementAndRollbackAfterEndpointValidation() (gas: 542898)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 14.53ms (12.02ms CPU time)
+
+Ran 6 tests for test/curve/CurvePoolGas.t.sol:CurvePoolGasTest
+[PASS] testGasFundedEightPieceBuyExactInput() (gas: 813675)
+Logs:
+  plain_call_real_manager_router_swap_8_gas: 245628
+
+[PASS] testGasFundedEightPieceBuyExactOutput() (gas: 756711)
+Logs:
+  plain_call_real_manager_router_swap_8_gas: 217003
+
+[PASS] testGasFundedEightPieceSellExactInput() (gas: 757307)
+Logs:
+  plain_call_real_manager_router_swap_8_gas: 217265
+
+[PASS] testGasFundedEightPieceSellExactOutput() (gas: 826052)
+Logs:
+  plain_call_real_manager_router_swap_8_gas: 251810
+
+[PASS] testGasFundedFastKeepEightPieces() (gas: 131341)
+Logs:
+  plain_call_fast_keep_8_gas: 86552
+
+[PASS] testGasFundedFullReplaceEightPieces() (gas: 399058)
+Logs:
+  plain_call_full_replace_8_gas: 339616
+
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 10.49ms (8.29ms CPU time)
+
+Ran 5 tests for test/curve/DemoSplitRouter.t.sol:DemoSplitRouterTest
+[PASS] testAnyPartMissingItsLimitRevertsTheWholeOrder() (gas: 739078)
+[PASS] testEmptyZeroAndMixedPairOrdersRevert() (gas: 39052)
+[PASS] testInheritedSingleSwapStillSettlesAtHookQuote() (gas: 360849)
+[PASS] testOneCallFillsBothMakersAtTheirHookQuotesInAllFourModes() (gas: 1816665)
+[PASS] testOnePartSettlesLikeTheSingleSwap() (gas: 362952)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 8.39ms (6.63ms CPU time)
+
+Ran 12 tests for test/curve/CurvePoolAuthority.t.sol:CurvePoolAuthorityTest
+[PASS] testChangingPoolARolesDoesNotInvalidatePoolBEnvelope() (gas: 254126)
+[PASS] testEverySecondKeeperKeepUpdatesPreserve15To11To5Recovery() (gas: 1279926)
+[PASS] testGuardianCanStopOwnPoolButCannotResumeOrPriceIt() (gas: 240131)
+[PASS] testKeeperCannotResumePausedOrCancelledPoolByEitherPublication() (gas: 460707)
+[PASS] testMakerCannotConfigureOtherPoolOrReplaceItsRoles() (gas: 208634)
+[PASS] testNoHookWideAdminOrGlobalStopEntryPoint() (gas: 115680)
+[PASS] testOldKeeperAndStaleEpochCannotPublishAfterRotation() (gas: 190854)
+[PASS] testOrdinaryExpiryCanResumeThroughKeeperKeepWithoutInactiveRecovery() (gas: 501923)
+[PASS] testOwnKeeperAndGuardianHaveNoCustodyOrRoleConfigurationPower() (gas: 361586)
+[PASS] testPoolARolesCannotPublishStopResumeOrCancelPoolB() (gas: 543568)
+[PASS] testPoolIdBoundEnvelopeCannotReplayIntoAnotherAuthorizedPool() (gas: 168060)
+[PASS] testStrictInventoryGuardRejectsRaceButWideGuardAllowsLiveFill() (gas: 377997)
+Suite result: ok. 12 passed; 0 failed; 0 skipped; finished in 7.71ms (6.09ms CPU time)
+
+Ran 10 tests for test/curve/CurvePoolSettlement.t.sol:CurvePoolSettlementTest
+[PASS] testAllFourModesSettleProtocolFeeAndCollectorExactly() (gas: 2031824)
+[PASS] testBrokenFeeCollectorRefusesRatherThanWaivesFee() (gas: 481821)
+[PASS] testBuyFiveThenSellFiveReturns13000AndOriginalInventory() (gas: 513642)
+[PASS] testFastUnsafeReferenceRejectedAtomicallyBeforeItCanBrickInverse() (gas: 449750)
+[PASS] testFeeConfigurationForADoesNotChargeB() (gas: 479572)
+[PASS] testIndependentFourModeGoldensAtTarget() (gas: 1461251)
+[PASS] testReverseBaseOrientationAllFourModesAndFees() (gas: 10602606)
+[PASS] testSameCurveDifferentNativeKeyFeesDoNotAddUnchargedLpFee() (gas: 543192)
+[PASS] testSlippageRejectsWholeSwapAndLeavesBothPoolsUnchanged() (gas: 489035)
+[PASS] testSwapEventCarriesActualPoolAndNetSignedLegs() (gas: 338637)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 15.28ms (13.65ms CPU time)
+
+Ran 16 tests for test/curve/CurveMathSpike.t.sol:CurveMathSpikeTest
+[PASS] testClosedFormMatchesBoundedSearchBothDiscriminants() (gas: 7476174)
+[PASS] testExpiredPausedAndCancelledFreezeAndReject() (gas: 7739760)
+[PASS] testExplicitControlWordAndOwnerBounds() (gas: 10485)
+[PASS] testExtraSpreadWidensBothSidesAndCannotMaskIntrinsicCrossing() (gas: 2620098)
+[PASS] testFastTargetUsesLiveInventoryAndPreservesShapeAndDebt() (gas: 2590627)
+[PASS] testFlatAndJumpDirectionalKnot() (gas: 19106)
+[PASS] testFreshPublicationDoesNotCreditExpiredElapsedTime() (gas: 2608180)
+[PASS] testFuzzRecoveryNeverCrossesAndCheckpointCompositionAgrees(int128,uint64,uint40) (runs: 256, μ: 3840, ~: 3720)
+[PASS] testGasEightAndSixteenRecoveryOn() (gas: 11980054)
+Logs:
+  8.full_update_fresh: 1004466
+  8.full_update_replace: 950536
+  8.fast_update: 29856
+  8.worst_swap_default: 118808
+  8.worst_swap_forced_fallback: 258059
+  8.runtime_bytes: 11250
+  16.full_update_fresh: 1993070
+  16.full_update_replace: 1944432
+  16.fast_update: 29867
+  16.worst_swap_default: 202028
+  16.worst_swap_forced_fallback: 343440
+  16.runtime_bytes: 11250
+
+[PASS] testPrototypeNumericBoundaryUsesBoundedFallback() (gas: 770348)
+[PASS] testRateZeroExactParityAfterElapsedTime() (gas: 2578225)
+[PASS] testRecovery15To11To5WithoutBrainTransaction() (gas: 2594676)
+[PASS] testRecoveryDoesNotTouchInventoryBudgetsOrIdentities() (gas: 2593436)
+[PASS] testRecoverySaturatesBothSignsAndMinInt128() (gas: 2569)
+[PASS] testSameTimestampQuoteAndFillWithRecovery() (gas: 2593425)
+[PASS] testWorkedRoundtrip13013And13000() (gas: 2581540)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 37.37ms (46.72ms CPU time)
+
+Ran 6 tests for test/curve/DemoTryItRouter.t.sol:DemoTryItRouterTest
+[PASS] testAPartMissingItsLimitRevertsTheWholeCall() (gas: 937001)
+[PASS] testAVisitorWithNothingBuysAndSellsInOneCallEach() (gas: 1466725)
+[PASS] testAnEmptyOrderIsRefused() (gas: 9133)
+[PASS] testAnyoneRearmsALapsedQuoteAndNothingElseChanges() (gas: 441951)
+[PASS] testItCannotReviveAPausedCancelledOrReconfiguredPool() (gas: 302466)
+[PASS] testItHasNoPowerOverAPoolThatDidNotNameIt() (gas: 104286)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 24.70ms (5.98ms CPU time)
+
+Ran 11 tests for test/curve/CurvePoolCreation.t.sol:CurvePoolCreationTest
+[PASS] testCoreInvalidStaticFeeAndTickSpacingReject() (gas: 132216)
+[PASS] testDuplicateKeyCannotStealMakerOrChangeInventory() (gas: 250197)
+[PASS] testExternalDirectInitializationCannotPreemptCreation() (gas: 284377)
+[PASS] testGenericTokenAddressesAndDecimalsArePoolMetadata() (gas: 1113426)
+[PASS] testInitializationRevertRollsBackRegistrationAndCanRetry() (gas: 492784)
+[PASS] testMakerMayCreateMultiplePoolsIncludingSamePair() (gas: 328639)
+[PASS] testMaximumValidStaticFeeAndSpacingStillUseCustomQuotedPrice() (gas: 948745)
+[PASS] testReversedPricingOrientationDoesNotInventAnotherPoolId() (gas: 105201)
+[PASS] testTokenOutsideNumericDecimalsRejectsWithoutAddressWhitelist() (gas: 466503)
+[PASS] testTwoMakersOwnSeparateSamePairPoolsOnOneHook() (gas: 159751)
+[PASS] testUnsortedIdenticalAndWrongHookKeysReject() (gas: 91281)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 25.68ms (1.85ms CPU time)
+
+Ran 1 test for test/curve/CurveDemoScripts.t.sol:CurveDemoScriptsTest
+[PASS] testDeploySeedSmokeSwapAndRefreshEndToEnd() (gas: 85001160)
+Logs:
+  dry run: deployment file not written
+  hook 0x2DB3d91b0E3A385463420056c374252009322888
+  mathEngine 0x09181c68A0fe22D53d088a16157F4e01C10b2102
+  lens 0xA8452Ec99ce0C64f20701dB7dD3abDb607c00496
+  router 0xBb2180ebd78ce97360503434eD37fcf4a1Df61c3
+  salt
+  0x000000000000000000000000000000000000000000000000000000000000fb4e
+  dry run: deployment file not written
+  makerA (wallet) 0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38
+  makerB (proxy)  0x62c20Aa1e0272312BC100b4e23B4DC1Ed96dD7D1
+  dWETH 0xDB8cFf278adCCF9E9b5da745B44E754fC4EE3C76
+  dUSDC 0x50EEf481cae4250d252Ae577A09bF514f224C6C4
+  poolA
+  0x821341b5fdf8d6464adc02c09d9b56830d521dac51164d9a41a2d39f2d9b5499
+  poolB
+  0xa82a73fb82b7b0c79215dc31741aa17c6a43ff87f69bd2c735024401750b2125
+  maker A: bought 1 dWETH for dUSDC raw 2601300000
+  maker B: sold 1 dWETH for dUSDC raw 2599090000
+  pool A preset recovery
+  pool B preset piecewise_impact
+  valid until 701
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 129.22ms (127.98ms CPU time)
+
+Ran 11 tests for test/curve/CurvePoolTerminalPricing.t.sol:CurvePoolTerminalPricingTest
+[PASS] testBaseTradeLimitPricesLastUnitExactly() (gas: 11086347)
+[PASS] testCurveEndPricesLastUnitExactly() (gas: 10962610)
+[PASS] testExactOutputRetainsLeastBaseAtTerminalCapacity() (gas: 411615)
+[PASS] testExactTerminalCostOnRoundingPlateauFillsAvailableBase() (gas: 509559)
+[PASS] testFundedInverseAgainstEnumeratedTwoPieceRationalCosts() (gas: 36459928)
+[PASS] testIncomingStockRoomBetweenUnitsPricesLastUnitExactly() (gas: 11166541)
+[PASS] testMakerInventoryPricesLastUnitExactly() (gas: 11182871)
+[PASS] testQuoteTradeLimitBetweenUnitsPricesLastUnitExactly() (gas: 11094655)
+[PASS] testRemainingBaseBucketPricesLastUnitExactly() (gas: 11317038)
+[PASS] testRemainingQuoteBucketBetweenUnitsPricesLastUnitExactly() (gas: 11325350)
+[PASS] testTerminalCostUsesCallerDiscountAndGrossPreFeeBase() (gas: 707286)
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 105.36ms (133.48ms CPU time)
+
+Ran 24 tests for test/curve/CurveReferenceDifferential.t.sol:CurveReferenceDifferentialTest
+[PASS] testGoldens_0_18_6_0_0() (gas: 1726581)
+[PASS] testGoldens_0_18_6_0_1() (gas: 2295211)
+[PASS] testGoldens_0_18_6_1_0() (gas: 1732845)
+[PASS] testGoldens_0_18_6_1_1() (gas: 2298923)
+[PASS] testGoldens_0_6_18_0_0() (gas: 1012044)
+[PASS] testGoldens_0_6_18_0_1() (gas: 1040114)
+[PASS] testGoldens_0_6_18_1_0() (gas: 1012063)
+[PASS] testGoldens_0_6_18_1_1() (gas: 1040249)
+[PASS] testGoldens_0_8_6_0_0() (gas: 1190248)
+[PASS] testGoldens_0_8_6_0_1() (gas: 1219660)
+[PASS] testGoldens_0_8_6_1_0() (gas: 1190581)
+[PASS] testGoldens_0_8_6_1_1() (gas: 1219971)
+[PASS] testGoldens_1_18_6_0_0() (gas: 1748405)
+[PASS] testGoldens_1_18_6_0_1() (gas: 2019405)
+[PASS] testGoldens_1_18_6_1_0() (gas: 1752741)
+[PASS] testGoldens_1_18_6_1_1() (gas: 2021111)
+[PASS] testGoldens_1_6_18_0_0() (gas: 1038276)
+[PASS] testGoldens_1_6_18_0_1() (gas: 979420)
+[PASS] testGoldens_1_6_18_1_0() (gas: 1038257)
+[PASS] testGoldens_1_6_18_1_1() (gas: 978873)
+[PASS] testGoldens_1_8_6_0_0() (gas: 1215224)
+[PASS] testGoldens_1_8_6_0_1() (gas: 1123158)
+[PASS] testGoldens_1_8_6_1_0() (gas: 1214875)
+[PASS] testGoldens_1_8_6_1_1() (gas: 1122985)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 314.56ms (93.19ms CPU time)
+
+Ran 22 tests for test/curve/CurvePositionUpdate.t.sol:CurvePositionUpdateTest
+[PASS] testBothUpdatesResumeOrdinaryExpiryWithoutInactiveRecovery() (gas: 5114342)
+[PASS] testEverySecondHeartbeatKeeps15To11To5Recovery() (gas: 2940549)
+[PASS] testExpiryRenewalExtendsActiveWindowRatherThanSilentBaseline() (gas: 2545976)
+[PASS] testFastKeepChecksNewRecoveryPathOnStoredShape() (gas: 2540507)
+[PASS] testFastKeepPreservesShapeStockDebtAndVersion() (gas: 2600738)
+[PASS] testFullKeepPreservesRecoveryAndInventoryWhileReplacingControls() (gas: 2609639)
+[PASS] testFullKeepRejectsNewDomainAndRollsBackCheckpoint() (gas: 2559539)
+[PASS] testFullKeepRequiresNewRecoveryPathToZero() (gas: 2552091)
+[PASS] testFullKeepSupportsOneSidedShapeReplacement() (gas: 2504608)
+[PASS] testFuzzKeepCadenceMatchesSameValiditySchedule(int128,uint64,uint8) (runs: 256, μ: 3009852, ~: 2725980)
+[PASS] testInitialKeepAndUninitializedFastUpdatesReject() (gas: 2360777)
+[PASS] testKeepAppliesOldRateBeforeDisablingRecovery() (gas: 2547301)
+[PASS] testKeepEnablingRecoveryDoesNotApplyNewRateRetroactively() (gas: 2547182)
+[PASS] testKeepNegativePositionSaturatesWithoutCrossingZero() (gas: 3542634)
+[PASS] testKeepThenOppositeFillUsesRecoveredCoordinateAndGrossDebt() (gas: 2594262)
+[PASS] testNonzeroKeepTargetRejectedOnBothPaths() (gas: 2557758)
+[PASS] testRecenterRetainsD0LiveInventorySemantics() (gas: 2588957)
+[PASS] testRoutineHeartbeatPreservesRecoveredPosition() (gas: 2591129)
+[PASS] testSameTimestampKeepDoesNotRecoverTwice() (gas: 2577148)
+[PASS] testStoppedFastUpdatesRejectAndOnlyOwnerFullCanReactivate() (gas: 5145641)
+[PASS] testUnknownModeRejectsAtAbiBoundary() (gas: 2536359)
+[PASS] testZeroIsValidRecenterTargetAndNotKeepSentinel() (gas: 2555059)
+Suite result: ok. 22 passed; 0 failed; 0 skipped; finished in 277.65ms (280.57ms CPU time)
+
+Ran 11 tests for test/curve/CurveGas.t.sol:CurveGas16Test
+[PASS] testGasBuyExactBase() (gas: 187679)
+Logs:
+  clean.16.swap_buy_exact_base: 174204
+
+[PASS] testGasBuyExactQuote() (gas: 378667)
+Logs:
+  clean.16.swap_buy_exact_quote: 229876
+
+[PASS] testGasBuyExactQuoteFallback() (gas: 522917)
+Logs:
+  clean.16.swap_buy_exact_quote_fallback: 374127
+
+[PASS] testGasFastUpdate() (gas: 54008)
+Logs:
+  clean.16.fast_update: 39782
+
+[PASS] testGasFastUpdateKeep() (gas: 52141)
+Logs:
+  clean.16.fast_update_keep: 37769
+
+[PASS] testGasFullUpdateFresh() (gas: 2035841)
+Logs:
+  clean.16.full_update_fresh: 1994799
+
+[PASS] testGasFullUpdateKeep() (gas: 691798)
+Logs:
+  clean.16.full_update_keep: 825003
+
+[PASS] testGasFullUpdateReplace() (gas: 690615)
+Logs:
+  clean.16.full_update_replace: 827055
+
+[PASS] testGasSellExactBase() (gas: 187983)
+Logs:
+  clean.16.swap_sell_exact_base: 174643
+
+[PASS] testGasSellExactQuote() (gas: 383171)
+Logs:
+  clean.16.swap_sell_exact_quote: 233965
+
+[PASS] testGasSellExactQuoteFallback() (gas: 522859)
+Logs:
+  clean.16.swap_sell_exact_quote_fallback: 373504
+
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 314.63ms (6.28ms CPU time)
+
+Ran 5 tests for test/curve/CurveIndependentReview.t.sol:CurveIndependentReviewTest
+[PASS] testFuzzExactOutputCostAndQuoteInputInverseMaximality(uint96) (runs: 256, μ: 182588, ~: 182588)
+[PASS] testFuzzMaximalDiscountRoundtripCannotCreateValue(uint96) (runs: 256, μ: 592157, ~: 592157)
+[PASS] testOldRecoveryRateCheckpointBeforeChangingRateAndPausing() (gas: 538335)
+[PASS] testProtocolInputFeeCannotBypassRawBaseTradeCap() (gas: 504931)
+[PASS] testReferenceEventCommitsToCompletePublicationCalldata() (gas: 126286)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 331.08ms (576.76ms CPU time)
+
+Ran 2 tests for test/curve/CurvePoolInvariant.t.sol:CurvePoolInvariantTest
+[PASS] invariantPoolIsolationAuthorityConservationAndRisk() (runs: 2000, calls: 100000, reverts: 0)
+
+╭---------------------------+--------------+-------+---------+----------╮
+| Contract                  | Selector     | Calls | Reverts | Discards |
++=======================================================================+
+| CurvePoolInvariantHandler | advance      | 19963 | 0       | 0        |
+|---------------------------+--------------+-------+---------+----------|
+| CurvePoolInvariantHandler | keep         | 20117 | 0       | 0        |
+|---------------------------+--------------+-------+---------+----------|
+| CurvePoolInvariantHandler | replace      | 19924 | 0       | 0        |
+|---------------------------+--------------+-------+---------+----------|
+| CurvePoolInvariantHandler | trade        | 20078 | 0       | 0        |
+|---------------------------+--------------+-------+---------+----------|
+| CurvePoolInvariantHandler | unauthorized | 19918 | 0       | 0        |
+╰---------------------------+--------------+-------+---------+----------╯
+
+[PASS] testHandlerActuallyExecutesAndReachesRejection() (gas: 7142516)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 57.66s (57.68s CPU time)
+
+Ran 2 tests for test/curve/CurvePoolWideInvariant.t.sol:CurvePoolWideInvariantTest
+[PASS] invariantWideSettlementPositionIsolationAndStops() (runs: 2000, calls: 100000, reverts: 0)
+
+╭----------------------+---------------+-------+---------+----------╮
+| Contract             | Selector      | Calls | Reverts | Discards |
++===================================================================+
+| CurvePoolWideHandler | advance       | 14187 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| CurvePoolWideHandler | fast          | 14389 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| CurvePoolWideHandler | moveInventory | 14266 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| CurvePoolWideHandler | reconfigure   | 14263 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| CurvePoolWideHandler | replace       | 14259 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| CurvePoolWideHandler | stop          | 14204 | 0       | 0        |
+|----------------------+---------------+-------+---------+----------|
+| CurvePoolWideHandler | trade         | 14432 | 0       | 0        |
+╰----------------------+---------------+-------+---------+----------╯
+
+[PASS] testWideHandlerReachesEveryAction() (gas: 29309844)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 60.51s (60.58s CPU time)
+
+Ran 22 test suites in 60.52s (119.83s CPU time): 199 tests passed, 0 failed, 0 skipped (199 total tests)

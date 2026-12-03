@@ -1,0 +1,46 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script/curve"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 1
+via_ir = true
+ast = true
+extra_output = ["storageLayout"]
+auto_detect_remappings = false
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
+# One v4-core, v4-periphery's pinned 1.0.2: v4-core/ and @uniswap/v4-core/ resolve to the same
+# files, so hook, tests, Quoter and V4Router share one set of core types.
+remappings = [
+    "forge-std/=lib/forge-std/src/",
+    "openzeppelin-contracts/=lib/openzeppelin-contracts/",
+    "v4-core/=lib/v4-periphery/lib/v4-core/src/",
+    "@uniswap/v4-core/=lib/v4-periphery/lib/v4-core/",
+    "solmate/=lib/v4-periphery/lib/v4-core/lib/solmate/",
+    "ds-test/=lib/v4-periphery/lib/v4-core/lib/solmate/lib/ds-test/src/",
+    "erc4626-tests/=lib/openzeppelin-contracts/lib/erc4626-tests/",
+    "forge-gas-snapshot/=lib/v4-periphery/lib/permit2/lib/forge-gas-snapshot/src/",
+    "halmos-cheatcodes/=lib/openzeppelin-contracts/lib/halmos-cheatcodes/src/",
+    "permit2/=lib/v4-periphery/lib/permit2/",
+    "v4-periphery/=lib/v4-periphery/"
+]
+
+[profile.shared_curve]
+src = "src"
+test = "test"
+script = "script/curve"
+out = "out-shared-curve"
+cache_path = "cache-shared-curve"
+optimizer_runs = 1
+via_ir = true
+auto_detect_remappings = false
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
+
+[invariant]
+runs = 2000
+depth = 50
+fail_on_revert = false

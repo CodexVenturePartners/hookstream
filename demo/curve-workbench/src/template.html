@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hookstream demo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1216'/%3E%3Cg fill='%23ece8dc'%3E%3Cpolygon points='6,58 14,41 14,23 22,6 32,6 24,23 24,41 16,58'/%3E%3Cpolygon points='32,58 40,41 40,23 48,6 58,6 50,23 50,41 42,58'/%3E%3Crect x='23' y='28' width='18' height='8'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+/* A swap box and a trade ticker on the left. Every swap runs through the router and the one hook
+   to the makers, split across them when it is big. Each maker is a depth map: price across, WETH
+   available rising on both sides of the market. Sized in rem with the root following the window,
+   so any 16:9 size keeps its proportions. */
+:root {
+  --bg: #0f1216; --panel: #151a21; --well: #0f1319; --line: #262d37; --line2: #1b2129; --ink: #ece8dc;
+  --muted: #9aa3ad; --faint: #59626c; --bid: #58a3ff; --ask: #ff8b42; --good: #34caa0;
+  --bid-fill: rgba(88, 163, 255, 0.24); --ask-fill: rgba(255, 139, 66, 0.24);
+  --mA: #b39dff; --mB: #34caa0; --mC: #ecc14b; --paper: rgba(236, 232, 220, 0.03);
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --display: "Avenir Next", Futura, "Century Gothic", "Segoe UI", system-ui, sans-serif;
+}
+:root[data-theme="light"] {
+  --bg: #f3f0e8; --panel: #fbf9f4; --well: #f1eee5; --line: #dcd7ca; --line2: #e9e5da; --ink: #14171c;
+  --muted: #5d656e; --faint: #a9a598; --bid: #1f66c2; --ask: #c9541a; --good: #0d8463;
+  --bid-fill: rgba(31, 102, 194, 0.16); --ask-fill: rgba(201, 84, 26, 0.16);
+  --mA: #6a4fd0; --mB: #0d8463; --mC: #a17607; --paper: rgba(20, 23, 28, 0.035);
+}
+* { box-sizing: border-box; }
+html { font-size: clamp(9px, min(0.84vw, 1.5vh), 19px); }
+body {
+  margin: 0; color: var(--ink); font: 1rem/1.4 var(--sans); background-color: var(--bg);
+  background-image: linear-gradient(var(--paper) 1px, transparent 1px), linear-gradient(90deg, var(--paper) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+main { height: 100vh; display: flex; flex-direction: column; gap: 0.8rem; padding: 1.1rem 1.8rem 0.6rem; }
+button, select, input, textarea { font: inherit; color: inherit; }
+.warn { color: var(--ask); }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.mark { width: 2.3rem; height: 2.3rem; fill: var(--ink); flex: none; }
+.wm { font: 600 1.8rem/1 var(--display); letter-spacing: 0.005em; }
+.ctx { display: flex; align-items: center; gap: 0.7rem; }
+.ticker { display: flex; align-items: baseline; gap: 0.6rem; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.3rem 0.9rem; background: var(--panel); }
+.ticker span { font: 0.85rem var(--mono); color: var(--muted); }
+.ticker b { font: 600 1.3rem var(--mono); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 0.5rem; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; color: var(--muted); padding: 0.32rem 0.85rem; cursor: pointer; font-size: 0.9rem; }
+.seg button.on { background: var(--ink); color: var(--bg); }
+button.act { cursor: pointer; background: var(--panel); border: 1px solid var(--line); border-radius: 0.45rem; padding: 0.3rem 0.7rem; font-size: 0.88rem; }
+button.act:hover { border-color: var(--faint); }
+button.act:disabled { opacity: 0.45; cursor: default; }
+.chain { display: none; align-items: baseline; gap: 0.6rem; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.3rem 0.9rem; background: var(--panel); }
+.chain.live { border-color: var(--good); }
+body.is-proof .chain { display: flex; }
+.chain i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--muted); align-self: center; }
+.chain.live i { background: var(--good); }
+.chain span { font: 600 1.05rem var(--display); }
+.chain b { font: 0.95rem var(--mono); color: var(--muted); min-width: 9.5rem; }
+.live { display: none; }
+body.is-live .live { display: inline-flex; gap: 0.4rem; align-items: center; }
+
+/* caption: one sentence */
+.caption { min-height: 3.3rem; }
+h1 { font: 600 2.3rem/1.2 var(--display); margin: 0; letter-spacing: -0.005em; }
+.sub { font-size: 1rem; color: var(--muted); margin: 0.2rem 0 0; }
+.sub:empty { display: none; }
+
+/* local Anvil connection */
+.connect { display: none; gap: 0.6rem; align-items: flex-start; flex-wrap: wrap; }
+body.is-live .connect { display: flex; }
+.connect input, .connect textarea { background: var(--panel); border: 1px solid var(--line); border-radius: 0.45rem; padding: 0.3rem 0.7rem; font-size: 0.88rem; }
+.connect textarea { width: min(36rem, 100%); height: 2.6rem; font: 0.72rem var(--mono); }
+
+/* stage: swap box and ticker, router, the hook, the makers */
+.stage { flex: 1; min-height: 0; display: grid; grid-template-columns: 23rem 11.5rem 3.6rem 2.2rem minmax(0, 1fr); position: relative; }
+.left { grid-column: 1; display: flex; flex-direction: column; gap: 0.7rem; min-height: 0; }
+.swap { flex: none; background: var(--panel); border: 1px solid var(--line); border-radius: 1.2rem; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.sh { font: 600 1.3rem var(--display); padding: 0 0.2rem; }
+.fields { display: flex; flex-direction: column; gap: 0.3rem; position: relative; }
+.field { background: var(--well); border: 1px solid var(--line2); border-radius: 0.9rem; padding: 0.7rem 0.9rem 0.8rem; }
+.field .fl { font-size: 0.9rem; color: var(--muted); }
+.field .fv { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-top: 0.2rem; }
+.field input, .field .amt { font: 600 2.1rem/1.15 var(--mono); letter-spacing: -0.02em; background: transparent; border: 0; outline: 0; width: 100%; min-width: 0; padding: 0; color: var(--ink); }
+.field .zero { color: var(--faint); }
+.field input::placeholder { color: var(--faint); }
+.tok { display: inline-flex; align-items: center; gap: 0.4rem; font: 600 1rem var(--display); border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem 0.7rem 0.22rem 0.32rem; background: var(--panel); white-space: nowrap; }
+.tok i { width: 1.3rem; height: 1.3rem; border-radius: 50%; display: inline-block; }
+.tok i.base { background: #7b8cff; }
+.tok i.quote { background: #2f7de1; }
+.flip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.1rem; height: 2.1rem; border-radius: 0.7rem; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font: 1rem var(--mono); line-height: 1; padding: 0; z-index: 1; }
+.fields.buy #fQuote { order: 1; } .fields.buy #fBase { order: 2; }
+.fields.sell #fBase { order: 1; } .fields.sell #fQuote { order: 2; }
+.go { border: 0; border-radius: 0.9rem; background: var(--ink); color: var(--bg); font: 600 1.25rem var(--display); padding: 0.8rem; cursor: pointer; transition: transform 0.12s, opacity 0.2s; }
+.go.down { transform: scale(0.96); opacity: 0.7; }
+.via { min-height: 4.4rem; display: flex; flex-direction: column; justify-content: center; gap: 0.4rem; font-size: 0.95rem; color: var(--muted); padding: 0 0.2rem; }
+.via .none { text-align: center; color: var(--faint); }
+.rate { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; white-space: nowrap; }
+.rate b { color: var(--ink); font: 600 1rem var(--mono); margin-right: 0.4rem; }
+.split { display: flex; gap: 0.15rem; height: 0.5rem; border-radius: 999px; overflow: hidden; }
+.split i { display: block; min-width: 0.3rem; }
+.chips { display: flex; justify-content: space-between; gap: 0.5rem; }
+.chips span { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.chips i { width: 0.65rem; height: 0.65rem; border-radius: 50%; display: inline-block; }
+.chips b { color: var(--ink); font: 600 1rem var(--mono); }
+
+/* trade ticker */
+.tape { flex: 1; min-height: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 1.2rem; padding: 0.75rem 1rem 0.5rem; display: flex; flex-direction: column; gap: 0.35rem; overflow: hidden; }
+.tape .th { font: 600 1.15rem var(--display); padding: 0 0.2rem; display: flex; justify-content: space-between; align-items: baseline; }
+.tape .th span { font: 0.8rem var(--sans); color: var(--faint); }
+.tape:has(.rows:empty) .th span { display: none; }
+.tape .rows { flex: 1; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 calc(100% - 2.6rem), transparent); mask-image: linear-gradient(#000 calc(100% - 2.6rem), transparent); }
+.tr { display: grid; grid-template-columns: 2.6rem 5.4rem 5.4rem minmax(0, 1fr); align-items: center; gap: 0.6rem; height: 2.05rem; padding: 0 0.2rem; border-top: 1px solid var(--line2); font: 0.95rem var(--mono); color: var(--muted); }
+.tr .sd { font: 600 0.92rem var(--sans); color: var(--ink); }
+.tr .sz { text-align: right; color: var(--ink); }
+.tr .pr { text-align: right; }
+.tr .split { height: 0.45rem; }
+.tr.new { animation: hit 0.45s ease-out; }
+@keyframes hit { from { background: var(--line); } to { background: transparent; } }
+
+.hook { grid-column: 3; background: var(--panel); border: 1px solid var(--line); border-radius: 0.9rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; margin-bottom: 2.3rem; }
+.hook svg { width: 2rem; height: 2rem; fill: var(--ink); }
+.hook span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 1.15rem var(--display); letter-spacing: 0.04em; white-space: nowrap; }
+.makers { grid-column: 5; display: flex; flex-direction: column; gap: 0.7rem; min-height: 0; }
+.maker { flex: 1; min-height: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 0.9rem; display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 12.5rem; align-items: stretch; padding: 0 1.1rem; transition: border-color 0.2s, box-shadow 0.2s; }
+.maker.win { border-color: var(--mc); box-shadow: inset 0 0 0 0.14rem var(--mc); }
+.who { display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; }
+.nm { display: flex; align-items: center; gap: 0.55rem; }
+.nm i { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--mc); }
+.nm b { font: 600 1.45rem var(--display); }
+.tag { color: var(--muted); font-size: 0.95rem; line-height: 1.25; }
+.tvl { margin-top: 0.4rem; font-size: 0.8rem; color: var(--faint); }
+.tvl b { font: 600 1.15rem var(--mono); color: var(--ink); margin-left: 0.45rem; }
+.inv { margin-top: 0.25rem; display: flex; flex-direction: column; }
+.inv span { font-size: 0.8rem; color: var(--faint); }
+.inv b { font: 600 1.15rem var(--mono); }
+.plot { position: relative; min-height: 0; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.plot .yl { position: absolute; right: 100%; margin-right: 0.5rem; transform: translateY(-50%); font: 0.75rem var(--mono); color: var(--faint); white-space: nowrap; }
+.px { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; gap: 0.1rem; }
+.px > b.fill { font: 600 2.2rem/1.1 var(--mono); letter-spacing: -0.02em; color: var(--ink); }
+.px > b.fill i { font: 600 1rem var(--display); letter-spacing: 0; color: var(--muted); margin-left: 0.4rem; }
+.px .at { font: 1.05rem var(--mono); color: var(--muted); }
+.px .none { color: var(--faint); font-size: 1rem; }
+.px small { font-size: 0.9rem; color: var(--mc); }
+.px small.late { color: var(--muted); }
+.px .two { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; color: var(--muted); }
+.px .two b { font: 600 1.2rem var(--mono); margin-left: 0.4rem; }
+.px .la b { color: var(--ask); } .px .lb b { color: var(--bid); }
+.axis { height: 1.6rem; display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) 12.5rem; align-items: center; padding: 0 1.1rem; border: 1px solid transparent; font-size: 0.85rem; color: var(--muted); }
+.axis svg { width: 100%; height: 1.6rem; display: block; overflow: visible; }
+.axis text { fill: var(--muted); font: 0.88rem var(--mono); text-anchor: middle; }
+.axis text.am { fill: var(--ink); font-weight: 600; }
+.axis .al { padding-right: 0.9rem; text-align: right; }
+.axis .key { display: flex; justify-content: flex-end; gap: 0.9rem; white-space: nowrap; }
+.axis .key span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.axis .key i { width: 0.7rem; height: 0.7rem; border-radius: 0.15rem; display: inline-block; }
+.axis .kb { background: var(--bid); } .axis .ka { background: var(--ask); }
+.route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.route .feed, .route .lane { fill: none; stroke: var(--line); stroke-width: 0.14rem; }
+.route .lane.lit { stroke: var(--mc); stroke-width: 0.22rem; }
+.route .node { fill: var(--bg); stroke: var(--muted); stroke-width: 0.14rem; }
+.route .rl { fill: var(--muted); font: 0.82rem var(--sans); }
+.route .dot { stroke: var(--bg); stroke-width: 0.12rem; }
+.route .la { font: 600 0.9rem var(--mono); }
+svg .gx { fill: none; stroke: var(--line); stroke-width: 1; opacity: 0.6; }
+svg .gy { stroke: var(--line); stroke-width: 1; opacity: 0.6; }
+svg .base { stroke: var(--line); stroke-width: 1; }
+svg .mkt { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 4 5; opacity: 0.7; }
+svg .dask { fill: var(--ask-fill); } svg .dbid { fill: var(--bid-fill); }
+svg .lask, svg .lbid { fill: none; stroke-width: 0.16rem; stroke-linejoin: round; }
+svg .lask { stroke: var(--ask); } svg .lbid { stroke: var(--bid); }
+svg .take.buy { fill: var(--ask); } svg .take.sell { fill: var(--bid); }
+svg .dask, svg .dbid, svg .lask, svg .lbid, svg .da, svg .db { transition: opacity 0.3s; }
+.maker.stale svg .dask, .maker.stale svg .dbid, .maker.stale svg .lask, .maker.stale svg .lbid, .maker.stale svg .da, .maker.stale svg .db { opacity: 0.35; }
+svg .da { fill: var(--ask); stroke: var(--panel); stroke-width: 0.1rem; } svg .db { fill: var(--bid); stroke: var(--panel); stroke-width: 0.1rem; }
+
+/* inventory over time */
+.strip { height: 11.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.55rem 1.1rem 0.5rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.sl { display: flex; align-items: center; gap: 1.4rem; font-size: 0.95rem; color: var(--muted); }
+.sl b { color: var(--ink); font: 600 1.05rem var(--display); }
+.sl span span { display: inline-flex; align-items: center; gap: 0.4rem; margin-right: 1rem; }
+.sl i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--mc); display: inline-block; }
+.sl em { margin-left: auto; font-style: normal; font-size: 0.8rem; color: var(--faint); }
+.strip svg { flex: 1; min-height: 0; width: 100%; display: block; }
+svg .hln { fill: none; stroke: var(--mc); stroke-width: 0.17rem; stroke-linejoin: round; }
+svg .hd { fill: var(--mc); }
+svg .mm { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+svg .zero { stroke: var(--faint); stroke-width: 1; stroke-dasharray: 5 5; }
+svg .hl { fill: var(--muted); font: 0.8rem var(--sans); }
+
+/* a real transaction, read back from the chain: takes the strip's place for that one step */
+.receipt { display: none; justify-content: space-between; padding: 0.85rem 1.3rem 0.75rem; }
+body.is-proof .inv-strip { display: none; }
+body.is-proof .receipt { display: flex; }
+.rc-top, .rc-hops, .rc-foot { opacity: 0; transition: opacity 0.4s; }
+.rc-top.on, .rc-hops.on, .rc-foot.on { opacity: 1; }
+.rc-top { display: flex; align-items: baseline; gap: 1.2rem; }
+.rc-top > b { font: 600 1.05rem var(--display); }
+.rc-hash { font: 600 1.3rem var(--mono); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.rc-ok { font: 600 0.92rem var(--sans); color: var(--bg); background: var(--good); border-radius: 999px; padding: 0.12rem 0.8rem; }
+.rc-ok.bad { background: var(--ask); }
+.rc-meta { margin-left: auto; font: 0.95rem var(--mono); color: var(--muted); }
+.rc-hops { display: flex; gap: 0.7rem; }
+.hop { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.45rem 0.85rem 0.5rem; display: flex; flex-direction: column; gap: 0.1rem; white-space: nowrap; opacity: 0.4; transition: opacity 0.3s, border-color 0.3s; }
+.hop.on { opacity: 1; border-color: var(--mc, var(--good)); }
+.hop b { font: 600 1.08rem var(--display); }
+.hop b i { font-style: normal; color: var(--mc, var(--good)); margin-right: 0.45rem; opacity: 0; transition: opacity 0.3s; }
+.hop.on b i { opacity: 1; }
+.hop span { font: 0.9rem var(--mono); color: var(--muted); }
+.rc-foot { display: flex; justify-content: space-between; font: 0.9rem var(--mono); color: var(--muted); }
+
+/* transport */
+.transport { display: flex; align-items: center; gap: 1rem; min-height: 2.1rem; }
+.tbtns { display: flex; gap: 0.35rem; }
+.tbtns button { min-width: 2.3rem; }
+.rail { display: flex; gap: 0.35rem; align-items: center; margin-right: auto; }
+.rail button { width: 0.65rem; height: 0.65rem; border-radius: 50%; border: 1px solid var(--faint); background: transparent; padding: 0; cursor: pointer; }
+.rail button.past { background: var(--faint); }
+.rail button.on { background: var(--ink); border-color: var(--ink); }
+.keys { font: 0.74rem var(--mono); color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.note { color: var(--faint); font-size: 0.78rem; margin: 0; min-height: 1.1rem; }
+.note a { color: var(--muted); }
+body.is-chain .rail, body.is-chain .tbtns, body.is-chain .keys .rk { visibility: hidden; }
+body.clean .chrome { display: none !important; }
+/* the public testnet tab: the chain in the header, a line under the Swap button, the visitor's receipt */
+body.is-testnet .chain { display: flex; }
+.hint { font-size: 0.8rem; line-height: 1.35; color: var(--muted); }
+.hint:empty { display: none; }
+body.has-receipt .inv-strip { display: none; }
+body.has-receipt .receipt { display: flex; }
+/* the hosted front end: the testnet page only, and a row of links */
+body.hosted #mode, body.hosted .transport, body.hosted .connect { display: none !important; }
+.links { display: flex; gap: 1.6rem; font-size: 0.85rem; }
+.links:empty { display: none; }
+.links a { color: var(--muted); }
+
+/* title and end cards */
+.card { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; z-index: 5;
+  background-color: var(--bg); background-image: linear-gradient(var(--paper) 1px, transparent 1px), linear-gradient(90deg, var(--paper) 1px, transparent 1px); background-size: 2rem 2rem; }
+.card.show { display: flex; }
+.card .lock { display: flex; align-items: center; gap: 2rem; }
+.card .big { width: 11rem; height: 11rem; fill: var(--ink); }
+.card .name { font: 600 6.4rem/1 var(--display); letter-spacing: -0.01em; }
+.card .desc { font: 1.5rem var(--display); color: var(--muted); }
+.card .foot { font: 0.95rem var(--mono); color: var(--faint); }
+.card table { border-collapse: collapse; font: 1.02rem var(--mono); }
+.card td { padding: 0.28rem 1.1rem 0.28rem 0; color: var(--ink); }
+.card td:first-child { color: var(--muted); }
+body.duo .card .up { fill: var(--bid); }
+body.duo .card .up2 { fill: var(--ask); }
+.card.end .big { width: 4.6rem; height: 4.6rem; }
+.card.end .name { font-size: 3rem; }
+.card.end .lock { gap: 1rem; }
+.card.end h2 { font: 600 2.2rem var(--display); margin: 0; }
+.card.end h2 { font-size: 3.8rem; margin: 0.8rem 0 0.4rem; letter-spacing: -0.01em; }
+.card .facts { display: flex; gap: 1.1rem; margin: 0.2rem 0 1.2rem; }
+.card .facts div { display: flex; flex-direction: column; gap: 0.45rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--panel); padding: 1.1rem 1.5rem 1.2rem; }
+.card .facts span { font-size: 1.05rem; color: var(--muted); }
+.card .facts b { font: 600 1.5rem var(--display); }
+.card .facts b i { font-style: normal; color: var(--good); margin-right: 0.55rem; }
+.card.end table { font-size: 1.12rem; }
+
+/* small or narrow windows: ordinary scrolling page */
+@media (max-width: 900px), (max-height: 560px) {
+  html { font-size: 12px; }
+  main { height: auto; min-height: 100vh; }
+  .stage { display: flex; flex-direction: column; gap: 0.8rem; }
+  .hook { flex-direction: row; padding: 0.4rem; margin: 0; }
+  .hook span { writing-mode: horizontal-tb; transform: none; }
+  .maker { min-height: 11rem; grid-template-columns: 8rem minmax(0, 1fr) 9rem; }
+  .axis { grid-template-columns: 8rem minmax(0, 1fr) 9rem; }
+  .tape { min-height: 10rem; }
+  .route, .keys { display: none; }
+  .card .name { font-size: 3.2rem; } .card .big { width: 5.5rem; height: 5.5rem; }
+  /* the hosted front end on a phone: the header wraps instead of running off the side */
+  body.hosted .top, body.hosted .ctx { flex-wrap: wrap; }
+  body.hosted .chain b { min-width: 0; }
+  body.hosted .axis { height: auto; row-gap: 0.3rem; }
+  body.hosted .axis .key { grid-column: 1 / -1; justify-content: flex-start; }
+  body.hosted .plot .yl { display: none; }
+  body.hosted .links { flex-wrap: wrap; gap: 0.6rem 1.4rem; padding-bottom: 1rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Hookstream"><polygon points="6,58 14,41 14,23 22,6 32,6 24,23 24,41 16,58"/><polygon points="32,58 40,41 40,23 48,6 58,6 50,23 50,41 42,58"/><rect x="23" y="28" width="18" height="8"/></svg>
+      <span class="wm">Hookstream</span>
+    </div>
+    <div class="ctx">
+      <span class="live"><button class="act" id="setup">Set up three makers</button><button class="act" id="flow">Start flow</button><button class="act" id="mktDown">Market −4</button><button class="act" id="mktUp">Market +4</button></span>
+      <div class="chain" id="chain"><i></i><span id="chainName"></span><b id="head"></b></div>
+      <div class="ticker"><span>WETH market</span><b id="mkt"></b></div>
+      <div class="seg chrome" id="mode"><button data-m="replay" class="on">Replay</button><button data-m="testnet">Unichain Sepolia</button><button data-m="live">Local Anvil</button></div>
+    </div>
+  </header>
+  <section class="caption"><h1 id="title"></h1><p class="sub" id="sub"></p></section>
+  <div class="connect chrome">
+    <input type="text" id="rpc" value="http://127.0.0.1:8545" size="24" aria-label="Anvil RPC URL">
+    <textarea id="dep" placeholder="Paste contracts/deployments/curve-demo-31337.json" aria-label="Deployment file"></textarea>
+    <button class="act" id="connect">Connect</button>
+  </div>
+  <section class="stage" id="stage">
+    <div class="left">
+    <aside class="swap" id="swap" aria-label="Swap">
+      <div class="sh">Swap</div>
+      <div class="fields buy" id="fields">
+        <div class="field" id="fQuote"><div class="fl" id="lQuote"></div>
+          <div class="fv"><span class="amt" id="total"></span><span class="tok"><i class="quote"></i>USDC</span></div></div>
+        <button class="flip" id="flip" aria-label="Switch between buying and selling WETH">&#8645;</button>
+        <div class="field" id="fBase"><div class="fl" id="lBase"></div>
+          <div class="fv"><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="WETH amount"><span class="tok"><i class="base"></i>WETH</span></div></div>
+      </div>
+      <button class="go" id="go">Swap</button>
+      <div class="via" id="via"></div>
+      <div class="hint" id="hint"></div>
+    </aside>
+    <section class="tape" aria-label="Trades"><div class="th">Trades<span>one transaction each</span></div><div class="rows" id="tape"></div></section>
+    </div>
+    <div class="hook" id="hook"><svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="6,58 14,41 14,23 22,6 32,6 24,23 24,41 16,58"/><polygon points="32,58 40,41 40,23 48,6 58,6 50,23 50,41 42,58"/><rect x="23" y="28" width="18" height="8"/></svg><span>Hookstream hook</span></div>
+    <div class="makers" id="makers"></div>
+    <svg class="route" id="route" aria-hidden="true"></svg>
+  </section>
+  <section class="strip inv-strip" aria-label="Inventory over time">
+    <div class="sl"><b>Inventory over time</b><span id="legend"></span><em>above the line: holding more WETH than target</em></div>
+    <svg id="hist" aria-hidden="true"></svg>
+  </section>
+  <section class="strip receipt" id="receipt" aria-label="Transaction"></section>
+  <footer class="transport chrome">
+    <div class="tbtns"><button class="act" id="prev" aria-label="Previous step">&#9664;</button><button class="act" id="play">Play</button><button class="act" id="next" aria-label="Next step">&#9654;</button></div>
+    <div class="rail" id="rail"></div>
+    <div class="keys"><span class="rk">space play · ← → step · R restart · C colour mark · </span>H clean view · T theme</div>
+  </footer>
+  <p class="note chrome" id="note"></p>
+  <nav class="links" id="links" aria-label="Links"></nav>
+</main>
+<div class="card" id="card"></div>
+<script type="module">
+/*BUNDLE*/
+</script>
+</body>
+</html>
