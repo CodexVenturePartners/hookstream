@@ -17,12 +17,12 @@ import {DemoTryItRouter} from "script/curve/DemoTryItRouter.sol";
 /// Unichain Sepolia. Needs UNICHAIN_SEPOLIA_RPC_URL (https://sepolia.unichain.org works);
 /// without it every test returns at once. Not part of the offline run.
 contract DemoTryItUnichainSepoliaForkTest is Test {
-    address internal constant HOOK = 0x9521303F15Dd241286a88e2655088d42424Aa888;
+    address internal constant HOOK = 0x558569fA71c8a176B2E364F3A19e8064CDDe6888;
     address internal constant MANAGER = 0x00B036B58a818B1BC34d502D3fE730Db729e62AC;
     bytes32 internal constant POOL_A =
-        0xda2dd8608dea7f8b4f41487a0d00ab0a2b406a375c73a70e2ea97bde28c436ae;
+        0xc46321c4d34757e5db4ebd3f8795194f52cf448e72765465580359c0016a417d;
     bytes32 internal constant POOL_B =
-        0x033325e74a1cb1c62c7d84ae10befd7e93f0694c5fec4c2e4eaec7e0d44853ff;
+        0xa5ac4eca8011480d485c79cdc254ab173a00b38db03af91dfb6e6626bb002c49;
 
     HookstreamCurveHook internal hook;
     DemoOpenKeeper internal keeper;

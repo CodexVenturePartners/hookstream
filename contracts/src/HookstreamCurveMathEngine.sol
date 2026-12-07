@@ -61,6 +61,11 @@ contract HookstreamCurveMathEngine {
         packed = CurveControls.pack(
             c, risk.maxExtraSpreadBid, risk.maxExtraSpreadAsk, risk.maxRecoveryRate
         );
+        uint128 effectiveReferenceX18 = CurveControls.normalizedReference(c);
+        if (
+            effectiveReferenceX18 < risk.minReferenceX18
+                || effectiveReferenceX18 > risk.maxReferenceX18
+        ) revert InvalidRisk();
         uint32 maxDiscount = hasDiscounts
             ? uint32(CurveTypes.PPM * risk.minSpreadPpm / (2 * CurveTypes.PPM - risk.minSpreadPpm))
             : 0;

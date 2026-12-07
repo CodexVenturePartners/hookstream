@@ -69,8 +69,9 @@ flowchart LR
 - **Every pool is isolated.** Inventory sits in the PoolManager as ERC-6909 claims and is
   accounted per pool. One maker's pool cannot touch another's inventory, roles or limits.
 - **The maker sets the limits and the hook enforces them on every swap.** Trade size, depth,
-  rolling volume caps for both tokens, a minimum spread, bounds on the reference price, and a
-  quote expiry of at most 300 seconds. A quote that has expired does not trade.
+  rolling volume caps for both tokens, a minimum spread, bounds on both the raw and post-tilt
+  reference price, and a quote expiry of at most 300 seconds. A quote that has expired does not
+  trade.
 - **The hook is immutable and has no owner or admin.** Nobody can pause, change or drain someone
   else's pool. A maker can name a keeper key that sends their updates and a guardian that can
   only stop their pool.
@@ -94,7 +95,7 @@ There is no contract to deploy and nothing to integrate.
 | When | Calls | Gas |
 |---|---|---|
 | Once | `createPool`, `fundPool`, `configureRisk`, `resumePool`: open a pool, fund it, set your own limits and switch it on | |
-| When the shape changes | `publishModel`: post the bid and ask curves | 142,422, measured on Unichain Sepolia ([transaction](https://sepolia.uniscan.xyz/tx/0x4f4304f88cdc617f474c7c544602260cd16d0444832dc945ac9e5cad8f084696)) |
+| When the shape changes | `publishModel`: post the bid and ask curves | 143,712, measured on Unichain Sepolia ([transaction](https://sepolia.uniscan.xyz/tx/0x58af13cb6f355fd0963b235435a3ff9b320e1561b368e5ea21217c00e442701f)) |
 | When the price moves | `updateReference`: send the new numbers | about 120,000 (115,585, 121,734 and 119,585 in the demo's recorded run, on a local chain) |
 
 At Unichain mainnet's gas price on 3 December 2026 (0.0015 gwei, plus the data fee for a
@@ -121,7 +122,7 @@ same PoolManager and the same Universal Router.
 
 ## Evidence
 
-**Tests.** The offline run is 22 suites and 199 tests, all passing:
+**Tests.** The offline run is 22 suites and 200 tests, all passing:
 
     forge test --root contracts --offline --no-match-path 'test/fork/*' -vv
 
@@ -136,13 +137,13 @@ invariant test covers settlement and stops across pools with another 100,000 cal
 
 | Contract | Address |
 |---|---|
-| `HookstreamCurveHook` | [`0x9521303F15Dd241286a88e2655088d42424Aa888`](https://sepolia.uniscan.xyz/address/0x9521303F15Dd241286a88e2655088d42424Aa888) |
-| `HookstreamCurveMathEngine` | [`0x7a7DAc17CeeD078A9254708BA2A4b5a684Be989A`](https://sepolia.uniscan.xyz/address/0x7a7DAc17CeeD078A9254708BA2A4b5a684Be989A) |
-| `HookstreamCurveLens` | [`0xe6832DF9Afc33c7DA04ED697e42382A3cA21a1CC`](https://sepolia.uniscan.xyz/address/0xe6832DF9Afc33c7DA04ED697e42382A3cA21a1CC) |
-| Demo router | [`0x7387E10e6055DE09F4bDDFe22afB5F6c6CC1685b`](https://sepolia.uniscan.xyz/address/0x7387E10e6055DE09F4bDDFe22afB5F6c6CC1685b) |
-| Maker B (demo maker contract) | [`0xE2Dc6dfda41b7b38EadCC63577b366831Cd9E8D1`](https://sepolia.uniscan.xyz/address/0xE2Dc6dfda41b7b38EadCC63577b366831Cd9E8D1) |
-| Open demo keeper (front-end fixture) | [`0x527f383A5E06D83EE0b10E6D7fd4D215696B4Bb9`](https://sepolia.uniscan.xyz/address/0x527f383A5E06D83EE0b10E6D7fd4D215696B4Bb9) |
-| Try-it router (front-end fixture) | [`0xe8c615bF8e6fAA18746a4b3f7Bae4fB15f8D2d39`](https://sepolia.uniscan.xyz/address/0xe8c615bF8e6fAA18746a4b3f7Bae4fB15f8D2d39) |
+| `HookstreamCurveHook` | [`0x558569fA71c8a176B2E364F3A19e8064CDDe6888`](https://sepolia.uniscan.xyz/address/0x558569fA71c8a176B2E364F3A19e8064CDDe6888) |
+| `HookstreamCurveMathEngine` | [`0xF7E9B327FDc228431B1C82243e7B97Bdb3A3531f`](https://sepolia.uniscan.xyz/address/0xF7E9B327FDc228431B1C82243e7B97Bdb3A3531f) |
+| `HookstreamCurveLens` | [`0x667300544929f68216c13Fc5348feE8Fde210463`](https://sepolia.uniscan.xyz/address/0x667300544929f68216c13Fc5348feE8Fde210463) |
+| Demo router | [`0xc508126f1Fa69D90cBb7d098036717EeCC84fb76`](https://sepolia.uniscan.xyz/address/0xc508126f1Fa69D90cBb7d098036717EeCC84fb76) |
+| Maker B (demo maker contract) | [`0x73a8A8eC2b60A248764B2F52Cc5B96BB6a1dBC71`](https://sepolia.uniscan.xyz/address/0x73a8A8eC2b60A248764B2F52Cc5B96BB6a1dBC71) |
+| Open demo keeper (front-end fixture) | [`0x06717dec8DcC31cEfA9aF74C71CF8eBe2eCCF14b`](https://sepolia.uniscan.xyz/address/0x06717dec8DcC31cEfA9aF74C71CF8eBe2eCCF14b) |
+| Try-it router (front-end fixture) | [`0x1DD9cE4c81e8e7E2AB3A609b105a76fD366a7513`](https://sepolia.uniscan.xyz/address/0x1DD9cE4c81e8e7E2AB3A609b105a76fD366a7513) |
 | Uniswap v4 PoolManager | [`0x00B036B58a818B1BC34d502D3fE730Db729e62AC`](https://sepolia.uniscan.xyz/address/0x00B036B58a818B1BC34d502D3fE730Db729e62AC) |
 | Uniswap Universal Router | [`0xf70536B3bcC1bD1a972dc186A2cf84cC6da6Be5D`](https://sepolia.uniscan.xyz/address/0xf70536B3bcC1bD1a972dc186A2cf84cC6da6Be5D) |
 
@@ -150,15 +151,15 @@ The full record is in [`contracts/deployments/curve-demo-1301.json`](contracts/d
 
 **A real swap through Uniswap's Universal Router.** One transaction bought 12 test WETH and
 filled two makers' pools in the same call, 9.5 from Maker A and 2.5 from Maker B:
-[`0x2be86d761031756061dde9911a7b3cc4e904c4a8bc557c06daed5c98fdd32766`](https://sepolia.uniscan.xyz/tx/0x2be86d761031756061dde9911a7b3cc4e904c4a8bc557c06daed5c98fdd32766),
-block 69,379,917, 372,780 gas. The recorded demo ends by reading this transaction from the chain.
+[`0x23af084c0b52a54a4b128011456d07a25ccdb4b33b66503a5e1f0310f1bfeb42`](https://sepolia.uniscan.xyz/tx/0x23af084c0b52a54a4b128011456d07a25ccdb4b33b66503a5e1f0310f1bfeb42),
+block 69,815,710, 370,396 gas. The recorded demo ends by reading this transaction from the chain.
 
-**Swaps from the front end.** The hosted page sends one transaction per swap. The first two, sent
-with the page's own call on 3 December 2026: a buy of 2 test WETH filled by both makers
-([`0xf827fa6b281abae0cfaea5fb73eb1bd5bb2f73682b712621ed85bc68b835b123`](https://sepolia.uniscan.xyz/tx/0xf827fa6b281abae0cfaea5fb73eb1bd5bb2f73682b712621ed85bc68b835b123),
-block 69,479,738, 567,993 gas) and a sale of 2
-([`0x8a9e4341bd059778df831a22ab66845d6cb5452398eba27ccc5306ab0de2503f`](https://sepolia.uniscan.xyz/tx/0x8a9e4341bd059778df831a22ab66845d6cb5452398eba27ccc5306ab0de2503f),
-block 69,479,751, 296,166 gas).
+**Swaps from the front end.** The hosted page sends one transaction per swap. Two live swaps sent
+through the try-it router on 7 December 2026: a buy of 2 test WETH filled by both makers
+([`0x202120c236ee8193b312c588c9f542377218d01989e7131de1a14e98c0a122ac`](https://sepolia.uniscan.xyz/tx/0x202120c236ee8193b312c588c9f542377218d01989e7131de1a14e98c0a122ac),
+block 69,816,142, 493,267 gas) and a sale of 2
+([`0xf35642ea388757158a1f72c6fcd66753db687b42d7553acd4619fcb47513a21b`](https://sepolia.uniscan.xyz/tx/0xf35642ea388757158a1f72c6fcd66753db687b42d7553acd4619fcb47513a21b),
+block 69,816,144, 443,954 gas).
 
 **The deployed code is this code.** `demo/curve-workbench/check-deployed.py` compares the hook,
 the lens and the math engine on Unichain Sepolia with this repository's build, byte for byte:
@@ -176,29 +177,38 @@ There are no other partner integrations.
 
 ## Built during the hookathon, and credits
 
-By commit date, the code in this repository was written between 13 November and 3 December 2026.
-The hook, its math engine, the lens and their tests were first committed on 16 November and
-reworked on 28 November after a code review. The demo page and its scripts were written between
-29 November and 2 December, and the front end's wallet swap with its two demo contracts on
-3 December. One test helper, `contracts/test/mocks/MockERC20Decimals.sol`, is older
-(February 2026).
+By commit date, the code in this repository was written between 13 November and 7 December 2026.
+The hook, its math engine, the lens and their tests were first committed on 16 November, reworked
+on 28 November after a code review, and tightened on 7 December after a multi-model red-team pass
+so `validateControls` enforces `[minReferenceX18, maxReferenceX18]` on the post-tilt
+`normalizedReference` as well as raw `referenceX18`. The demo page and its scripts were written
+between 29 November and 3 December. One test helper,
+`contracts/test/mocks/MockERC20Decimals.sol`, is older (February 2026).
 
-Code we did not write, copied unmodified into `contracts/lib` with its licenses:
+Code we did not write, copied unmodified into `contracts/lib` at the exact git commits recorded
+in `EXPORT_MANIFEST.json`:
 
-- [Uniswap v4-core](https://github.com/Uniswap/v4-core), at the commit v4-periphery pins: the
-  hook interface, the PoolManager and the types and libraries the hook builds on.
-- [Uniswap v4-periphery](https://github.com/Uniswap/v4-periphery): `V4Router`, `V4Quoter` and
-  the router actions, used by the demo router, the scripts and the tests. Its own dependencies
-  (Permit2, solmate) come with it.
-- [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts): `IERC20`,
-  `SafeERC20` and `Math` in the hook, and the ERC-20 used for test tokens.
-- [forge-std](https://github.com/foundry-rs/forge-std): the test and script framework.
+- [Uniswap v4-core](https://github.com/Uniswap/v4-core) at `59d3ecf53afa9264a16bba0e38f4c5d2231f80bc`
+  (`v1.0.2`, the commit `v4-periphery` pins): the hook interface, the PoolManager and the types
+  and libraries the hook builds on.
+- [Uniswap v4-periphery](https://github.com/Uniswap/v4-periphery) at
+  `5da22e609fd78c01fb7ddf2a6abb1f2ec7dc2b87` (4 commits after the `1.0.3` tag `60cd9380`;
+  upstream `package.json` still lists `"1.0.3"`, and `V4Router` includes multi-hop
+  `maxHopSlippage` checks from upstream PR `#497`): `V4Router`, `V4Quoter` and the router
+  actions, used by the demo router, the scripts and the tests. Its own dependencies (Permit2 at
+  `cc56ad0f`, solmate at `4b47a190`) come with it.
+- [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts) at
+  `fcbae5394ae8ad52d8e580a3477db99814b9d565`: `IERC20`, `SafeERC20` and `Math` in the hook, and
+  the ERC-20 used for test tokens.
+- [forge-std](https://github.com/foundry-rs/forge-std) at
+  `87f3448138b6ee16e33055116b150d37a8cf912f` (`v1.14.0-29-g87f3448`; upstream `package.json`
+  lists `"1.14.0"`): the test and script framework.
 
 The demo page uses no third-party libraries.
 
 ## Status and limits
 
-- This build has not been audited.
+- This build has not been externally audited.
 - It is on testnet only. The tokens in the demo pools are test tokens.
 - No pricing engine runs for the two testnet pools, and a quote there lapses after 300 seconds.
   Both pools name an open demo keeper (`contracts/script/curve/DemoOpenKeeper.sol`), so a swap
@@ -229,7 +239,7 @@ To try it with nothing installed, open the
 [front end](https://codexventurepartners.github.io/hookstream/) with a wallet that holds a little
 test ETH on Unichain Sepolia and press Swap. One transaction mints the test tokens you pay with,
 re-arms the two makers' quotes, swaps through the hook and sends you what the makers pay out. It
-is the hosted build of the demo page (`node demo/curve-workbench/build.mjs --hosted`).
+is the hosted build of the demo page (`node demo/curve-workbench/build.mjs --hosted --out <file>`).
 
 To see the recorded run, open [`demo/curve-workbench/index.html`](demo/curve-workbench/index.html)
 in a browser. It needs no install and no build.

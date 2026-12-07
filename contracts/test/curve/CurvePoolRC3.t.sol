@@ -429,6 +429,57 @@ contract CurvePoolRC3Test is CurvePoolTestBase {
         _assertClaims();
     }
 
+    function testReferenceBoundsEnforcedOnBothRawAndTiltedNormalizedReference() public {
+        S.RiskConfig memory r = _risk();
+        r.minReferenceX18 = 2340e18;
+        r.maxReferenceX18 = 2860e18;
+        r.maxAbsTiltPpm = 100_000;
+        vm.prank(MAKER_A);
+        hook.configureRisk(idA, r);
+
+        (CurveTypes.Segment[] memory bids, CurveTypes.Segment[] memory asks) = _workedSides();
+        CurveTypes.Controls memory c;
+
+        // 1. Raw reference at floor with negative tilt pushes normalizedReference below floor -> InvalidRisk
+        c.referenceX18 = 2340e18;
+        c.tiltPpm = -1;
+        S.Envelope memory e = _envelope(idA);
+        vm.prank(KEEPER_A);
+        vm.expectRevert(HookstreamCurveMathEngine.InvalidRisk.selector);
+        hook.publishModel(idA, bids, asks, c, 100e18, CurveTypes.PositionMode.Recenter, e);
+
+        // 2. Raw reference at ceiling with positive tilt pushes normalizedReference above ceiling -> InvalidRisk
+        c.referenceX18 = 2860e18;
+        c.tiltPpm = 1;
+        vm.prank(KEEPER_A);
+        vm.expectRevert(HookstreamCurveMathEngine.InvalidRisk.selector);
+        hook.publishModel(idA, bids, asks, c, 100e18, CurveTypes.PositionMode.Recenter, e);
+
+        // 3. Valid baseline publish at 2600e18 succeeds
+        _publish(idA, KEEPER_A, 100e18);
+
+        // 4. Fast updateReference cannot tilt below minReferenceX18 or above maxReferenceX18 either
+        c.referenceX18 = 2340e18;
+        c.tiltPpm = -100_000;
+        e = _envelope(idA);
+        vm.prank(KEEPER_A);
+        vm.expectRevert(HookstreamCurveMathEngine.InvalidRisk.selector);
+        hook.updateReference(idA, c, 0, CurveTypes.PositionMode.Keep, e);
+
+        c.referenceX18 = 2860e18;
+        c.tiltPpm = 100_000;
+        vm.prank(KEEPER_A);
+        vm.expectRevert(HookstreamCurveMathEngine.InvalidRisk.selector);
+        hook.updateReference(idA, c, 0, CurveTypes.PositionMode.Keep, e);
+
+        // 5. Tilted fast update whose raw AND normalized reference both stay inside [2340e18, 2860e18] succeeds
+        c.referenceX18 = 2600e18;
+        c.tiltPpm = -100_000; // normalized = 2340e18 (exact floor)
+        vm.prank(KEEPER_A);
+        hook.updateReference(idA, c, 0, CurveTypes.PositionMode.Keep, e);
+        assertEq(hook.getState(idA).controls.tiltPpm, -100_000);
+    }
+
     // -------------------------------------------------------------- helpers
 
     function _publishBidsOnly(bytes32 id) private {

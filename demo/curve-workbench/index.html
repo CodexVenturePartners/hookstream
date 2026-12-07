@@ -841,11 +841,11 @@ export const TESTNET = {
   chainId: 1301, name: "Unichain Sepolia",
   rpc: "https://sepolia.unichain.org", explorer: "https://sepolia.uniscan.xyz",
   source: "https://github.com/CodexVenturePartners/hookstream",
-  hook: "0x9521303F15Dd241286a88e2655088d42424Aa888",
-  lens: "0xe6832DF9Afc33c7DA04ED697e42382A3cA21a1CC",
-  router: "0x7387E10e6055DE09F4bDDFe22afB5F6c6CC1685b",
-  poolA: "0xda2dd8608dea7f8b4f41487a0d00ab0a2b406a375c73a70e2ea97bde28c436ae",
-  poolB: "0x033325e74a1cb1c62c7d84ae10befd7e93f0694c5fec4c2e4eaec7e0d44853ff",
+  hook: "0x558569fA71c8a176B2E364F3A19e8064CDDe6888",
+  lens: "0x667300544929f68216c13Fc5348feE8Fde210463",
+  router: "0xc508126f1Fa69D90cBb7d098036717EeCC84fb76",
+  poolA: "0xc46321c4d34757e5db4ebd3f8795194f52cf448e72765465580359c0016a417d",
+  poolB: "0xa5ac4eca8011480d485c79cdc254ab173a00b38db03af91dfb6e6626bb002c49",
   // Uniswap's own contracts on this chain (Uniswap v4 deployments page; checked on chain).
   poolManager: "0x00B036B58a818B1BC34d502D3fE730Db729e62AC",
   universalRouter: "0xf70536B3bcC1bD1a972dc186A2cf84cC6da6Be5D",
@@ -853,17 +853,17 @@ export const TESTNET = {
   // both; with CREATE2 and a fixed salt they are these for this build). `openKeeper` is the
   // keeper both demo pools must name; `tryIt` is the router a visitor's wallet calls. Until both
   // pools name that keeper on chain, the tab stays read-only, as it was.
-  openKeeper: "0x527f383A5E06D83EE0b10E6D7fd4D215696B4Bb9",
-  tryIt: "0xe8c615bF8e6fAA18746a4b3f7Bae4fB15f8D2d39",
+  openKeeper: "0x06717dec8DcC31cEfA9aF74C71CF8eBe2eCCF14b",
+  tryIt: "0x1DD9cE4c81e8e7E2AB3A609b105a76fD366a7513",
   // The real transaction Replay ends on; the page plays it back from the chain. `?tx=` overrides it.
-  // Sent 2 Dec 2026 by contracts/script/curve/SplitViaUniversalRouter.s.sol (block 69,379,917): one
+  // Sent 7 Dec 2026 by contracts/script/curve/SplitViaUniversalRouter.s.sol (block 69,815,710): one
   // `execute` on Uniswap's Universal Router that buys 12 dWETH, split across both makers.
-  proof: "0x2be86d761031756061dde9911a7b3cc4e904c4a8bc557c06daed5c98fdd32766",
+  proof: "0x23af084c0b52a54a4b128011456d07a25ccdb4b33b66503a5e1f0310f1bfeb42",
 };
 // The hosted page's row of links (build.mjs --hosted).
 export const SITE = { deck: "deck/index.html" };
 // What the last public export's own build reported (tools/export_shared_curve.py --verify).
-export const RELEASE = { tests: 193, invariantCalls: 100_000 };
+export const RELEASE = { tests: 200, invariantCalls: 100_000 };
 
 // ---------------------------------------------------------------- a real transaction, read back
 const ERC20_TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";

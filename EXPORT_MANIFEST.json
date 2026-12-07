@@ -10,7 +10,7 @@
     {
       "source": "contracts/deployments/curve-demo-1301.json",
       "destination": "contracts/deployments/curve-demo-1301.json",
-      "sha256": "fa7b918bc9caca65387f14fa749b61fc41b8da2bc2433283f97da1e91c9b0f30"
+      "sha256": "32a5f83c28b07590faed6f7a0330a37053b2199005602f260cc7cdee23e59ced"
     },
     {
       "source": "contracts/script/curve/DemoCurvePresets.sol",
@@ -55,7 +55,7 @@
     {
       "source": "contracts/script/curve/README.md",
       "destination": "contracts/script/curve/README.md",
-      "sha256": "ef71341480a273f4972f15f6898425fcd2d8d089adac28a1fc8150a8a281384d"
+      "sha256": "9c42b22e8266fc1e70daeb64b14ee6bd7089daa9e9a388717def0c77b1954d00"
     },
     {
       "source": "contracts/script/curve/RefreshDemoQuotes.s.sol",
@@ -90,7 +90,7 @@
     {
       "source": "contracts/src/HookstreamCurveMathEngine.sol",
       "destination": "contracts/src/HookstreamCurveMathEngine.sol",
-      "sha256": "1a36f3e16d8d013e9a5ac86fe9045df9bb37efd0e4e3f1f0728e163f31bac99f"
+      "sha256": "70037a6d5e4c03d4747f4ba145a00fbe26fffb1d27d98b88b364061eadc59cda"
     },
     {
       "source": "contracts/src/demo/PropAMMDemoRouter.sol",
@@ -185,7 +185,7 @@
     {
       "source": "contracts/test/curve/CurvePoolRC3.t.sol",
       "destination": "contracts/test/curve/CurvePoolRC3.t.sol",
-      "sha256": "aab2088ac764b63b6fed152267ef0c805166b51f3d007e7da402321f087d95a8"
+      "sha256": "4da8cca164c7ce57ec45b1ef9da47747733f3f619a86e88e2f17b08fd80eb50b"
     },
     {
       "source": "contracts/test/curve/CurvePoolSettlement.t.sol",
@@ -245,7 +245,7 @@
     {
       "source": "contracts/test/fork/DemoTryItUnichainSepoliaFork.t.sol",
       "destination": "contracts/test/fork/DemoTryItUnichainSepoliaFork.t.sol",
-      "sha256": "4f4cf3ddec19ab92f81a86395ccd72ef1145a589dde7f81baac4c49fdd4007bf"
+      "sha256": "2554d7facca6a303fa453ecb41398407b263cb88ef248aced17992229243822d"
     },
     {
       "source": "contracts/test/fork/HookstreamMultiPoolArbitrumFork.t.sol",
@@ -260,7 +260,7 @@
     {
       "source": "demo/curve-workbench/README.md",
       "destination": "demo/curve-workbench/README.md",
-      "sha256": "c77a67960286e34631c8107ffa7f364d1347bb4271d7deb32ff0fe07199121d0"
+      "sha256": "5c086761cf90de32e97ad60ce78d2882bcd9602e38276204b10222840ca4a7ee"
     },
     {
       "source": "demo/curve-workbench/build.mjs",
@@ -280,7 +280,7 @@
     {
       "source": "demo/curve-workbench/index.html",
       "destination": "demo/curve-workbench/index.html",
-      "sha256": "2e273dc650d9af3a32c1c5293005c7fdfad7206db6349fec24e4f7f71fcc907a"
+      "sha256": "36f1c8634a53a97f5bbc15f83e07e533971de4785dcc08122c53d82a6f1cc19e"
     },
     {
       "source": "demo/curve-workbench/record.mjs",
@@ -300,7 +300,7 @@
     {
       "source": "demo/curve-workbench/src/core.js",
       "destination": "demo/curve-workbench/src/core.js",
-      "sha256": "5059ca968cdba7fc08fc324ec8dfa88237857fb8f85f2bf8dcaa5498028bddf5"
+      "sha256": "cbcb0049273ae78940c410b3128e42bf2b82be720e4cff3471dc4a54c2519742"
     },
     {
       "source": "demo/curve-workbench/src/replay.json",
@@ -332,7 +332,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "c851d00c6a7420b3128f204e456c2bc32ef2999acdd929c336712f2cc38a3388"
+      "sha256": "65a1590f39cadb1f3f4fa7644110be3ef5c6547ab40c461688642c631fa63a69"
     },
     {
       "path": "contracts/deployments/.gitignore",
@@ -340,7 +340,7 @@
     },
     {
       "path": "contracts/deployments/curve-demo-1301.json",
-      "sha256": "fa7b918bc9caca65387f14fa749b61fc41b8da2bc2433283f97da1e91c9b0f30"
+      "sha256": "32a5f83c28b07590faed6f7a0330a37053b2199005602f260cc7cdee23e59ced"
     },
     {
       "path": "contracts/foundry.toml",
@@ -7560,7 +7560,7 @@
     },
     {
       "path": "contracts/script/curve/README.md",
-      "sha256": "ef71341480a273f4972f15f6898425fcd2d8d089adac28a1fc8150a8a281384d"
+      "sha256": "9c42b22e8266fc1e70daeb64b14ee6bd7089daa9e9a388717def0c77b1954d00"
     },
     {
       "path": "contracts/script/curve/RefreshDemoQuotes.s.sol",
@@ -7588,7 +7588,7 @@
     },
     {
       "path": "contracts/src/HookstreamCurveMathEngine.sol",
-      "sha256": "1a36f3e16d8d013e9a5ac86fe9045df9bb37efd0e4e3f1f0728e163f31bac99f"
+      "sha256": "70037a6d5e4c03d4747f4ba145a00fbe26fffb1d27d98b88b364061eadc59cda"
     },
     {
       "path": "contracts/src/demo/PropAMMDemoRouter.sol",
@@ -7664,7 +7664,7 @@
     },
     {
       "path": "contracts/test/curve/CurvePoolRC3.t.sol",
-      "sha256": "aab2088ac764b63b6fed152267ef0c805166b51f3d007e7da402321f087d95a8"
+      "sha256": "4da8cca164c7ce57ec45b1ef9da47747733f3f619a86e88e2f17b08fd80eb50b"
     },
     {
       "path": "contracts/test/curve/CurvePoolSettlement.t.sol",
@@ -7712,7 +7712,7 @@
     },
     {
       "path": "contracts/test/fork/DemoTryItUnichainSepoliaFork.t.sol",
-      "sha256": "4f4cf3ddec19ab92f81a86395ccd72ef1145a589dde7f81baac4c49fdd4007bf"
+      "sha256": "2554d7facca6a303fa453ecb41398407b263cb88ef248aced17992229243822d"
     },
     {
       "path": "contracts/test/fork/HookstreamMultiPoolArbitrumFork.t.sol",
@@ -7724,7 +7724,7 @@
     },
     {
       "path": "demo/curve-workbench/README.md",
-      "sha256": "c77a67960286e34631c8107ffa7f364d1347bb4271d7deb32ff0fe07199121d0"
+      "sha256": "5c086761cf90de32e97ad60ce78d2882bcd9602e38276204b10222840ca4a7ee"
     },
     {
       "path": "demo/curve-workbench/build.mjs",
@@ -7740,7 +7740,7 @@
     },
     {
       "path": "demo/curve-workbench/index.html",
-      "sha256": "2e273dc650d9af3a32c1c5293005c7fdfad7206db6349fec24e4f7f71fcc907a"
+      "sha256": "36f1c8634a53a97f5bbc15f83e07e533971de4785dcc08122c53d82a6f1cc19e"
     },
     {
       "path": "demo/curve-workbench/record.mjs",
@@ -7756,7 +7756,7 @@
     },
     {
       "path": "demo/curve-workbench/src/core.js",
-      "sha256": "5059ca968cdba7fc08fc324ec8dfa88237857fb8f85f2bf8dcaa5498028bddf5"
+      "sha256": "cbcb0049273ae78940c410b3128e42bf2b82be720e4cff3471dc4a54c2519742"
     },
     {
       "path": "demo/curve-workbench/src/replay.json",
@@ -7778,10 +7778,10 @@
     "via_ir": true,
     "optimizer_runs": 1
   },
-  "export_tool_sha256": "17b566241a16161492e142289a48123c15a44ee03953ab28b0415ca38468615c",
+  "export_tool_sha256": "c5771b72a33ca482163396a2e8fe2c71f8e87510b0b8a014b5a966899c17f108",
   "standalone_tests": {
     "suites": 22,
-    "passed": 199,
+    "passed": 200,
     "failed": 0,
     "skipped": 0
   },
@@ -7793,21 +7793,21 @@
   "verification_exit_code": 0,
   "compiled_artifacts": {
     "HookstreamCurveHook": {
-      "artifact_sha256": "49d267cd23d5a89c1caa0bb17327914a07e07650eeb7f1e29ec2fafb8add460d",
+      "artifact_sha256": "e12913a0bac9baba1cb40f765bb2b60860f419e733c304cb398ec5e8558f7a0d",
       "runtime_template_bytes": 23337,
-      "initcode_template_bytes": 34566,
+      "initcode_template_bytes": 34736,
       "storage_layout_file": "HookstreamCurveHook.STORAGE_LAYOUT.json",
-      "storage_layout_sha256": "ac39f4b6712db9afcbb07376e49d0d7987ea0522b92cf9f9e09416e1e81ac0ee"
+      "storage_layout_sha256": "e73e370a6c2e35573e5792e7d3a06255e48211954a03c95e3d64d1ce84bf2aed"
     },
     "HookstreamCurveMathEngine": {
-      "artifact_sha256": "b028c059bfa9b7837f2013e91e06e5d9a4285754011684968bd16c2c6997f7a0",
-      "runtime_template_bytes": 10450,
-      "initcode_template_bytes": 10476,
+      "artifact_sha256": "57f08a02cf35fd103a37d5b368e9584a0d13aad1eb7f6c94b987b504c1a93cc6",
+      "runtime_template_bytes": 10620,
+      "initcode_template_bytes": 10646,
       "storage_layout_file": "HookstreamCurveMathEngine.STORAGE_LAYOUT.json",
       "storage_layout_sha256": "5007e3b784841c1839d50e1c7c327054fd93a236126542d5218ef7d82f30c563"
     },
     "HookstreamCurveLens": {
-      "artifact_sha256": "f98e6a8560c8755686ee79d5933c6770e0746146596870b3adb40bad89c67d9b",
+      "artifact_sha256": "3a7eaa188d6438990d0ffc6b331452aa6d20e54bdadf86ab83b64fb4d3aed132",
       "runtime_template_bytes": 5770,
       "initcode_template_bytes": 5796,
       "storage_layout_file": "HookstreamCurveLens.STORAGE_LAYOUT.json",
@@ -7820,37 +7820,37 @@
     "HookstreamCurveHook": {
       "bytecode": {
         "exact_bytes_equal": true,
-        "public_sha256": "926daf36951dfc265a6976f807196bc805aff4a87ba151edb37548a2da86584f",
-        "audited_sha256": "926daf36951dfc265a6976f807196bc805aff4a87ba151edb37548a2da86584f"
+        "public_sha256": "22c8d6975608f0a2a579b2fe17681616bb2cea8676c6c4d6b7f4025a6f1a804e",
+        "audited_sha256": "22c8d6975608f0a2a579b2fe17681616bb2cea8676c6c4d6b7f4025a6f1a804e"
       },
       "deployedBytecode": {
         "exact_bytes_equal": true,
-        "public_sha256": "2cfb08f45999ffcec808791c163a02b6a60c2fc9c50c5c781dcbc112280f1020",
-        "audited_sha256": "2cfb08f45999ffcec808791c163a02b6a60c2fc9c50c5c781dcbc112280f1020"
+        "public_sha256": "337315a9802930c5393840c387c5edca9616a328e7cd2ce54cb5e5e5edf93081",
+        "audited_sha256": "337315a9802930c5393840c387c5edca9616a328e7cd2ce54cb5e5e5edf93081"
       }
     },
     "HookstreamCurveMathEngine": {
       "bytecode": {
         "exact_bytes_equal": true,
-        "public_sha256": "316c031abcc1a46b182a651019888ec975aed499befc538bec4dbf72f5851297",
-        "audited_sha256": "316c031abcc1a46b182a651019888ec975aed499befc538bec4dbf72f5851297"
+        "public_sha256": "396d409993bda8ca5dfffe218af4e3536ebd7fe9a872ff8d8905aab08cfd4b67",
+        "audited_sha256": "396d409993bda8ca5dfffe218af4e3536ebd7fe9a872ff8d8905aab08cfd4b67"
       },
       "deployedBytecode": {
         "exact_bytes_equal": true,
-        "public_sha256": "8369a5106823fb3997ebb12345634dc778eb8c239a8ccc8009b48f8585aeaeae",
-        "audited_sha256": "8369a5106823fb3997ebb12345634dc778eb8c239a8ccc8009b48f8585aeaeae"
+        "public_sha256": "0d4a002119141947e1629f378f8a85d98569edeeb2cb7db334222007b8fe51ec",
+        "audited_sha256": "0d4a002119141947e1629f378f8a85d98569edeeb2cb7db334222007b8fe51ec"
       }
     },
     "HookstreamCurveLens": {
       "bytecode": {
         "exact_bytes_equal": true,
-        "public_sha256": "f0322bfb57194e0ae878b155a6106a5b341f0c6d1a4c68689158a5f2eb72dd21",
-        "audited_sha256": "f0322bfb57194e0ae878b155a6106a5b341f0c6d1a4c68689158a5f2eb72dd21"
+        "public_sha256": "901b4578c4b29c6177b9f25518606070b265c7e8d0f83cc09dd82af7c4641449",
+        "audited_sha256": "901b4578c4b29c6177b9f25518606070b265c7e8d0f83cc09dd82af7c4641449"
       },
       "deployedBytecode": {
         "exact_bytes_equal": true,
-        "public_sha256": "0aa0e5fb4c2266710f10dc0a164a5e8df1835411265beda973ec40e83d0b5265",
-        "audited_sha256": "0aa0e5fb4c2266710f10dc0a164a5e8df1835411265beda973ec40e83d0b5265"
+        "public_sha256": "45517a5f5a4d5342a14b1a0e03e77317373cd321e506bd965dbc88c1e88b4ef5",
+        "audited_sha256": "45517a5f5a4d5342a14b1a0e03e77317373cd321e506bd965dbc88c1e88b4ef5"
       }
     }
   },

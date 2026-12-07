@@ -14,8 +14,7 @@ tokens only; no pricing strategy or keeper code. Run from `contracts/` with
 
 `DemoSplitRouter.sol` is the demo router: `PropAMMDemoRouter`'s single-pool `swap`, plus
 `swapSplit`, which sends one order to several makers' pools in one transaction (one unlock, one
-swap per pool, the input paid once and the output taken once). The Unichain Sepolia router
-listed in `deployments/curve-demo-1301.json` was deployed before it and has `swap` only.
+swap per pool, the input paid once and the output taken once).
 
 Presets (`DemoCurvePresets.sol`): 0 reference, 1 tight, 2 inventory skew, 3 piecewise impact,
 4 defensive, 5 recovery (0.5 dWETH/s: after a 5 dWETH buy the marginal ask goes 15 → 11 → 5 bps

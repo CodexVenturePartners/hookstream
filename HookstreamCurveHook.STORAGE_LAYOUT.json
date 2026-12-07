@@ -6,7 +6,7 @@
       "label": "_pools",
       "offset": 0,
       "slot": "0",
-      "type": "t_mapping(t_bytes32,t_struct(Pool)66905_storage)"
+      "type": "t_mapping(t_bytes32,t_struct(Pool)66925_storage)"
     },
     {
       "astId": 61148,
@@ -22,7 +22,7 @@
       "label": "_discounts",
       "offset": 0,
       "slot": "2",
-      "type": "t_mapping(t_bytes32,t_mapping(t_address,t_struct(Discount)66992_storage))"
+      "type": "t_mapping(t_bytes32,t_mapping(t_address,t_struct(Discount)67012_storage))"
     },
     {
       "astId": 61157,
@@ -47,11 +47,11 @@
       "label": "address",
       "numberOfBytes": "20"
     },
-    "t_array(t_struct(Segment)67160_storage)dyn_storage": {
+    "t_array(t_struct(Segment)67180_storage)dyn_storage": {
       "encoding": "dynamic_array",
       "label": "struct CurveTypes.Segment[]",
       "numberOfBytes": "32",
-      "base": "t_struct(Segment)67160_storage"
+      "base": "t_struct(Segment)67180_storage"
     },
     "t_bool": {
       "encoding": "inplace",
@@ -78,12 +78,12 @@
       "label": "int24",
       "numberOfBytes": "3"
     },
-    "t_mapping(t_address,t_struct(Discount)66992_storage)": {
+    "t_mapping(t_address,t_struct(Discount)67012_storage)": {
       "encoding": "mapping",
       "key": "t_address",
       "label": "mapping(address => struct CurvePoolStorage.Discount)",
       "numberOfBytes": "32",
-      "value": "t_struct(Discount)66992_storage"
+      "value": "t_struct(Discount)67012_storage"
     },
     "t_mapping(t_address,t_uint256)": {
       "encoding": "mapping",
@@ -92,27 +92,27 @@
       "numberOfBytes": "32",
       "value": "t_uint256"
     },
-    "t_mapping(t_bytes32,t_mapping(t_address,t_struct(Discount)66992_storage))": {
+    "t_mapping(t_bytes32,t_mapping(t_address,t_struct(Discount)67012_storage))": {
       "encoding": "mapping",
       "key": "t_bytes32",
       "label": "mapping(bytes32 => mapping(address => struct CurvePoolStorage.Discount))",
       "numberOfBytes": "32",
-      "value": "t_mapping(t_address,t_struct(Discount)66992_storage)"
+      "value": "t_mapping(t_address,t_struct(Discount)67012_storage)"
     },
-    "t_mapping(t_bytes32,t_struct(Pool)66905_storage)": {
+    "t_mapping(t_bytes32,t_struct(Pool)66925_storage)": {
       "encoding": "mapping",
       "key": "t_bytes32",
       "label": "mapping(bytes32 => struct CurvePoolStorage.Pool)",
       "numberOfBytes": "32",
-      "value": "t_struct(Pool)66905_storage"
+      "value": "t_struct(Pool)66925_storage"
     },
-    "t_struct(Discount)66992_storage": {
+    "t_struct(Discount)67012_storage": {
       "encoding": "inplace",
       "label": "struct CurvePoolStorage.Discount",
       "numberOfBytes": "32",
       "members": [
         {
-          "astId": 66989,
+          "astId": 67009,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "epoch",
           "offset": 0,
@@ -120,7 +120,7 @@
           "type": "t_uint64"
         },
         {
-          "astId": 66991,
+          "astId": 67011,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "ppm",
           "offset": 8,
@@ -129,13 +129,13 @@
         }
       ]
     },
-    "t_struct(Pool)66905_storage": {
+    "t_struct(Pool)66925_storage": {
       "encoding": "inplace",
       "label": "struct CurvePoolStorage.Pool",
       "numberOfBytes": "640",
       "members": [
         {
-          "astId": 66850,
+          "astId": 66870,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "key",
           "offset": 0,
@@ -143,7 +143,7 @@
           "type": "t_struct(PoolKey)54389_storage"
         },
         {
-          "astId": 66852,
+          "astId": 66872,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maker",
           "offset": 0,
@@ -151,7 +151,7 @@
           "type": "t_address"
         },
         {
-          "astId": 66854,
+          "astId": 66874,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "keeper",
           "offset": 0,
@@ -159,7 +159,7 @@
           "type": "t_address"
         },
         {
-          "astId": 66856,
+          "astId": 66876,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "guardian",
           "offset": 0,
@@ -167,7 +167,7 @@
           "type": "t_address"
         },
         {
-          "astId": 66858,
+          "astId": 66878,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "baseIsCurrency0",
           "offset": 20,
@@ -175,7 +175,7 @@
           "type": "t_bool"
         },
         {
-          "astId": 66860,
+          "astId": 66880,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "decimals0",
           "offset": 21,
@@ -183,7 +183,7 @@
           "type": "t_uint8"
         },
         {
-          "astId": 66862,
+          "astId": 66882,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "decimals1",
           "offset": 22,
@@ -191,7 +191,7 @@
           "type": "t_uint8"
         },
         {
-          "astId": 66864,
+          "astId": 66884,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "configured",
           "offset": 23,
@@ -199,7 +199,7 @@
           "type": "t_bool"
         },
         {
-          "astId": 66866,
+          "astId": 66886,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "requiresFullPublication",
           "offset": 24,
@@ -207,7 +207,7 @@
           "type": "t_bool"
         },
         {
-          "astId": 66868,
+          "astId": 66888,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "stock0",
           "offset": 0,
@@ -215,7 +215,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66870,
+          "astId": 66890,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "stock1",
           "offset": 16,
@@ -223,7 +223,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66872,
+          "astId": 66892,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "controlsWord",
           "offset": 0,
@@ -231,15 +231,15 @@
           "type": "t_uint256"
         },
         {
-          "astId": 66875,
+          "astId": 66895,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "anchor",
           "offset": 0,
           "slot": "8",
-          "type": "t_struct(RecoveryAnchor)67182_storage"
+          "type": "t_struct(RecoveryAnchor)67202_storage"
         },
         {
-          "astId": 66877,
+          "astId": 66897,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "nonce",
           "offset": 0,
@@ -247,7 +247,7 @@
           "type": "t_uint64"
         },
         {
-          "astId": 66879,
+          "astId": 66899,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "modelVersion",
           "offset": 8,
@@ -255,7 +255,7 @@
           "type": "t_uint64"
         },
         {
-          "astId": 66881,
+          "astId": 66901,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "controlEpoch",
           "offset": 16,
@@ -263,7 +263,7 @@
           "type": "t_uint64"
         },
         {
-          "astId": 66883,
+          "astId": 66903,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "fillSequence",
           "offset": 24,
@@ -271,7 +271,7 @@
           "type": "t_uint64"
         },
         {
-          "astId": 66885,
+          "astId": 66905,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "discountEpoch",
           "offset": 0,
@@ -279,7 +279,7 @@
           "type": "t_uint64"
         },
         {
-          "astId": 66887,
+          "astId": 66907,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "hasDiscounts",
           "offset": 8,
@@ -287,7 +287,7 @@
           "type": "t_bool"
         },
         {
-          "astId": 66889,
+          "astId": 66909,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "baseDebt",
           "offset": 9,
@@ -295,7 +295,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66891,
+          "astId": 66911,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "quoteDebt",
           "offset": 0,
@@ -303,7 +303,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66893,
+          "astId": 66913,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "debtTimestamp",
           "offset": 16,
@@ -311,28 +311,28 @@
           "type": "t_uint40"
         },
         {
-          "astId": 66896,
+          "astId": 66916,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "risk",
           "offset": 0,
           "slot": "12",
-          "type": "t_struct(RiskConfig)66826_storage"
+          "type": "t_struct(RiskConfig)66846_storage"
         },
         {
-          "astId": 66900,
+          "astId": 66920,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "bids",
           "offset": 0,
           "slot": "18",
-          "type": "t_array(t_struct(Segment)67160_storage)dyn_storage"
+          "type": "t_array(t_struct(Segment)67180_storage)dyn_storage"
         },
         {
-          "astId": 66904,
+          "astId": 66924,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "asks",
           "offset": 0,
           "slot": "19",
-          "type": "t_array(t_struct(Segment)67160_storage)dyn_storage"
+          "type": "t_array(t_struct(Segment)67180_storage)dyn_storage"
         }
       ]
     },
@@ -383,13 +383,13 @@
         }
       ]
     },
-    "t_struct(RecoveryAnchor)67182_storage": {
+    "t_struct(RecoveryAnchor)67202_storage": {
       "encoding": "inplace",
       "label": "struct CurveTypes.RecoveryAnchor",
       "numberOfBytes": "32",
       "members": [
         {
-          "astId": 67173,
+          "astId": 67193,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "z",
           "offset": 0,
@@ -397,7 +397,7 @@
           "type": "t_int128"
         },
         {
-          "astId": 67175,
+          "astId": 67195,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "lastTouched",
           "offset": 16,
@@ -405,7 +405,7 @@
           "type": "t_uint40"
         },
         {
-          "astId": 67177,
+          "astId": 67197,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "validUntil",
           "offset": 21,
@@ -413,7 +413,7 @@
           "type": "t_uint40"
         },
         {
-          "astId": 67179,
+          "astId": 67199,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "paused",
           "offset": 26,
@@ -421,7 +421,7 @@
           "type": "t_bool"
         },
         {
-          "astId": 67181,
+          "astId": 67201,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "cancelled",
           "offset": 27,
@@ -430,13 +430,13 @@
         }
       ]
     },
-    "t_struct(RiskConfig)66826_storage": {
+    "t_struct(RiskConfig)66846_storage": {
       "encoding": "inplace",
       "label": "struct CurvePoolStorage.RiskConfig",
       "numberOfBytes": "192",
       "members": [
         {
-          "astId": 66795,
+          "astId": 66815,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxBaseTrade",
           "offset": 0,
@@ -444,7 +444,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66797,
+          "astId": 66817,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxQuoteTrade",
           "offset": 16,
@@ -452,7 +452,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66799,
+          "astId": 66819,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxBaseDepth",
           "offset": 0,
@@ -460,7 +460,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66801,
+          "astId": 66821,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxQuoteDepth",
           "offset": 16,
@@ -468,7 +468,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66803,
+          "astId": 66823,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxBaseVolume",
           "offset": 0,
@@ -476,7 +476,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66805,
+          "astId": 66825,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxQuoteVolume",
           "offset": 16,
@@ -484,7 +484,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66807,
+          "astId": 66827,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "volumeWindow",
           "offset": 0,
@@ -492,7 +492,7 @@
           "type": "t_uint32"
         },
         {
-          "astId": 66809,
+          "astId": 66829,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxModelAge",
           "offset": 4,
@@ -500,7 +500,7 @@
           "type": "t_uint32"
         },
         {
-          "astId": 66811,
+          "astId": 66831,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "minSpreadPpm",
           "offset": 8,
@@ -508,7 +508,7 @@
           "type": "t_uint32"
         },
         {
-          "astId": 66813,
+          "astId": 66833,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxExtraSpreadBid",
           "offset": 12,
@@ -516,7 +516,7 @@
           "type": "t_uint32"
         },
         {
-          "astId": 66815,
+          "astId": 66835,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxExtraSpreadAsk",
           "offset": 16,
@@ -524,7 +524,7 @@
           "type": "t_uint32"
         },
         {
-          "astId": 66817,
+          "astId": 66837,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxRecoveryRate",
           "offset": 20,
@@ -532,7 +532,7 @@
           "type": "t_uint64"
         },
         {
-          "astId": 66819,
+          "astId": 66839,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxAbsTiltPpm",
           "offset": 28,
@@ -540,7 +540,7 @@
           "type": "t_uint32"
         },
         {
-          "astId": 66821,
+          "astId": 66841,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "minReferenceX18",
           "offset": 0,
@@ -548,7 +548,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66823,
+          "astId": 66843,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxReferenceX18",
           "offset": 16,
@@ -556,7 +556,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 66825,
+          "astId": 66845,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "maxTargetBaseRaw",
           "offset": 0,
@@ -565,13 +565,13 @@
         }
       ]
     },
-    "t_struct(Segment)67160_storage": {
+    "t_struct(Segment)67180_storage": {
       "encoding": "inplace",
       "label": "struct CurveTypes.Segment",
       "numberOfBytes": "64",
       "members": [
         {
-          "astId": 67153,
+          "astId": 67173,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "leftRaw",
           "offset": 0,
@@ -579,7 +579,7 @@
           "type": "t_int128"
         },
         {
-          "astId": 67155,
+          "astId": 67175,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "rightRaw",
           "offset": 16,
@@ -587,7 +587,7 @@
           "type": "t_int128"
         },
         {
-          "astId": 67157,
+          "astId": 67177,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "leftFactorX18",
           "offset": 0,
@@ -595,7 +595,7 @@
           "type": "t_uint128"
         },
         {
-          "astId": 67159,
+          "astId": 67179,
           "contract": "src/HookstreamCurveHook.sol:HookstreamCurveHook",
           "label": "rightFactorX18",
           "offset": 16,

@@ -88,8 +88,8 @@ Sepolia while you watch and plays it on the same screen.
 - **Which transaction.** `proof` in the `TESTNET` block of `src/core.js`, or `?tx=<hash>` on the
   address. With neither, the step is left out and the end card has no transaction line.
 - **What it is today.** `proof` holds
-  `0x2be86d761031756061dde9911a7b3cc4e904c4a8bc557c06daed5c98fdd32766` (block 69,379,917,
-  2 Dec 2026), sent by `contracts/script/curve/SplitViaUniversalRouter.s.sol` (see that README):
+  `0x23af084c0b52a54a4b128011456d07a25ccdb4b33b66503a5e1f0310f1bfeb42` (block 69,815,710,
+  7 Dec 2026), sent by `contracts/script/curve/SplitViaUniversalRouter.s.sol` (see that README):
   one `execute` call on Uniswap's own Universal Router that bought 12 WETH for 31,223.39 USDC,
   9.5 from maker A and 2.5 from maker B. The headline, the marks and the end card's router line
   follow from what the page reads back, not from this note.
